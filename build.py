@@ -174,6 +174,13 @@ def buy_href(p):
     return e(p["checkout"]) if p.get("checkout") else "#buy"
 
 
+def buy_label(p, short=False):
+    """'Buy — $10' once the plug-in has a checkout link; 'Coming soon' before launch."""
+    if p.get("checkout"):
+        return ("Buy now" if short else f"Buy — {price(p)}")
+    return "Coming soon" if short else f"Coming soon — {price(p)}"
+
+
 def write(path, text):
     f = OUT / path / "index.html" if path else OUT / "index.html"
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -192,7 +199,7 @@ def home():
     <h2>{e(p["name"])}</h2>
     <p>{e(p["tagline"])}</p>
     <div class="btn-row" style="margin-top:12px">
-      <a class="btn btn-cream" href="{pg.url("plugins/" + p["slug"])}">Buy — {price(p)}</a>
+      <a class="btn btn-cream" href="{pg.url("plugins/" + p["slug"])}">{"Buy — " + price(p) if p.get("checkout") else "Coming soon — " + price(p)}</a>
       <a href="{pg.url("plugins/" + p["slug"])}">Read more</a>
     </div>
   </div>
@@ -278,14 +285,14 @@ def product(p):
     credits = "".join(f'<li><strong>{e(w)}</strong>: {e(d)}. {e(c)}. <span class="lic">{e(l)}</span></li>'
                       for w, d, c, l in p["credits"])
     is_new = p in NEWEST[:2]
-    note = "Download and licence key by email · Tax handled by Polar" if p.get("checkout") else "Checkout opens at launch · Download and licence key by email"
+    note = "Download and licence key by email · Tax handled by Polar" if p.get("checkout") else "Available soon · Download and licence key by email"
     body = f'''<section class="product-hero"><div class="wrap split">
   <div>
     <p class="eyebrow">{'<span class="new">New</span> · ' if is_new else ''}<a href="{pg.url(cat["path"])}" style="text-decoration:none">{e(cat["name"])}</a> · {e(p["kind"])}</p>
     <h1>{e(p["name"])}</h1>
     <p class="lead">{e(p["tagline"])}</p>
     <div class="btn-row" style="margin-top:32px">
-      <a class="btn btn-cream" href="{buy_href(p)}">Buy — {price(p)}</a>
+      <a class="btn btn-cream" href="{buy_href(p)}">{buy_label(p)}</a>
       <a href="#features">See what it does</a>
     </div>
     <p class="buy-note">Mac and Windows · {note}</p>
@@ -353,7 +360,7 @@ def product(p):
   <div class="buy-box" style="flex:1 1 320px">
     <p style="margin:0">{e(p["name"])}</p>
     <p class="price">{price(p)}</p>
-    <a class="btn btn-orange" href="{buy_href(p)}">{"Buy now" if p.get("checkout") else "Buy now — opens at launch"}</a>
+    <a class="btn btn-orange" href="{buy_href(p)}">{buy_label(p, short=True)}</a>
     <p>Download link and licence key arrive by email{" with the source code" if p["licence"] == "gpl" else ""}. Sales tax or VAT is added at checkout.</p>
   </div>
 </div></section>'''
