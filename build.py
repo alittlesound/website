@@ -494,12 +494,18 @@ def about():
     write("about", layout(pg, "About", "About alittlesound studios, a small plug-in maker in New York.", "about", body))
 
 
-def legal(path, title):
+def legal(path, title, source):
+    """A legal page: its text is data/legal/<source>.html, with {email}, {company}, {location} and {url:path}."""
+    import re
     pg = Page(path)
+    text = (ROOT / "data/legal" / f"{source}.html").read_text()
+    text = re.sub(r"\{url:([^}]+)\}", lambda m: pg.url(m.group(1)), text)
+    for k in ("email", "company", "location"):
+        text = text.replace("{" + k + "}", e(SITE[k]))
     body = f'''<section class="band"><div class="wrap doc">
   <p class="eyebrow">Legal</p>
   <h1 style="margin-bottom:20px">{e(title)}</h1>
-  <div class="notice"><p>This page is being written and will be here before launch. Questions in the meantime: <a href="{mailto(title)}">{e(SITE["email"])}</a>.</p></div>
+  {text}
 </div></section>'''
     write(path, layout(pg, title, f"{title} for alittlesound studios.", "", body))
 
@@ -531,9 +537,9 @@ def main():
     open_source()
     support()
     about()
-    for path, title in [("legal/terms", "Terms of sale"), ("legal/privacy", "Privacy policy"),
-                        ("legal/refunds", "Refund policy"), ("legal/licence", "Licence agreement")]:
-        legal(path, title)
+    for source, title in [("terms", "Terms of sale"), ("privacy", "Privacy policy"),
+                          ("refunds", "Refund policy"), ("licence", "Licence agreement")]:
+        legal("legal/" + source, title, source)
     not_found()
     print(f"built {sum(1 for _ in OUT.rglob('*.html'))} pages into {OUT}{' (preview links)' if PREVIEW else ''}")
 
