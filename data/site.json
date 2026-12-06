@@ -1,0 +1,20 @@
+{
+  "name": "alittlesound studios",
+  "company": "alittlesound studios LLC",
+  "domain": "alittlesoundstudios.com",
+  "email": "info@alittlesoundstudios.com",
+  "location": "New York, USA",
+  "year": 2026,
+  "customer_portal": null,
+  "source_repo": null,
+  "story": [
+    "[A few lines in your own words: who you are, the music you make, and why you started building plug-ins.]",
+    "[What you hope people do with them.]"
+  ],
+  "socials": [],
+  "categories": [
+    {"id": "instruments", "name": "Instruments", "path": "plugins/instruments", "hint": "Drum machines and synth voices"},
+    {"id": "effects", "name": "Effects", "path": "plugins/effects", "hint": "Granular, texture and delay"},
+    {"id": "midi", "name": "MIDI tools", "path": "plugins/midi-tools", "hint": "Sequencers, arps and pattern makers"}
+  ]
+}

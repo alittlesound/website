@@ -1,0 +1,437 @@
+{
+  "_about": "Every plug-in on the site. The two with the latest 'added' show on the home page. category: instruments | effects | midi. licence: own | credited | gpl. checkout: the Polar checkout link (null until it exists).",
+  "plugins": [
+    {
+      "slug": "crunchbaby",
+      "name": "CrunchBaby",
+      "kind": "Drum machine",
+      "category": "instruments",
+      "price": 20,
+      "added": "2026-12-05T21:00",
+      "screenshot": null,
+      "checkout": null,
+      "tagline": "A four-voice drum machine with gritty filters, a stereo BBD delay and an opto compressor, and a sequencer that drags whole patterns into your DAW.",
+      "card": "Four voices, nine drum engines on any voice, a Polivoks-style filter, stereo BBD delay and opto compressor.",
+      "formats": "VST3, Audio Unit, CLAP",
+      "based_on": [
+        "CrunchBaby is inspired by the Erica Synths Pērkons HD-01, a four-voice hardware drum machine known for its aggressive, crunchy sound.",
+        "It contains none of Erica Synths’ code, and its panel is its own design."
+      ],
+      "different": [
+        ["Any engine on any voice", "All nine engines work on all four voices. The hardware gives each voice its own fixed set of three."],
+        ["Eight LFOs, shown live", "Point an LFO at any knob of any voice. The knob shows its reach and where it is, as it moves."],
+        ["A deeper sequencer", "Probability, ratchets with their own chance, micro-timing and two parameter locks on every step."],
+        ["Made for songs in a DAW", "Drag any pattern into your arrangement as a MIDI clip, or play the voices from MIDI notes 36–39."]
+      ],
+      "features": [
+        ["Four voices, nine engines", "Fold, wavetable, resonant kick, complex FM, resonant snare, slap, resonant tom, noise hats and digital noise, three modes each."],
+        ["Polivoks-style filter", "A 12 dB filter per voice that bites harder the harder you drive it, in low-, band- or high-pass."],
+        ["Stereo BBD delay", "Darker the longer the time, with drifting clocks, pitch-bending time changes and feedback that can run away safely."],
+        ["Opto compressor", "Stereo-linked on the mix, with a release that slows the longer it works and a voice 1 sidechain for pumping."],
+        ["Sequencer", "4 tracks × 64 steps × 16 patterns, per-track direction and length, Euclidean fills and shuffle. Follows your DAW."],
+        ["Randomizers", "Dice for each voice, track, LFO, the delay and the compressor, or everything at once."]
+      ],
+      "licence": "credited",
+      "credits": [
+        ["CrunchBaby", "the filter, delay, compressor, LFOs, sequencer, voice engine framework and panel", "© 2026 alittlesound studios", "alittlesound studios licence"],
+        ["Drum engine designs", "the nine engines follow the designs of Percolator’s drum engines", "© 2026 Steve A", "MIT"]
+      ],
+      "not_affiliated": "CrunchBaby is not made, approved or supported by Erica Synths. “Pērkons” is their name, used here only to say what inspired it."
+    },
+    {
+      "slug": "terrain",
+      "name": "Terrain",
+      "kind": "MIDI drum patterns",
+      "category": "midi",
+      "price": 10,
+      "added": "2026-12-05T19:00",
+      "screenshot": "terrain.png",
+      "checkout": null,
+      "tagline": "Move across a map of drum patterns and Terrain plays kick, snare and hat notes into any drum instrument, in time with your song.",
+      "card": "Steer across a map of drum patterns or three Euclidean loops, in time with your song. Eight LFOs.",
+      "formats": "VST3, Audio Unit MIDI FX, CLAP",
+      "based_on": [
+        "Terrain’s pattern engine is the open-source code of a well-loved Eurorack “topographic” drum sequencer by Émilie Gillet. The map of patterns, the chaos and the Euclidean mode are the original’s, ported with as few changes as possible.",
+        "We checked Terrain against the original code step for step, so its patterns are the module’s patterns. Everything around the engine (the DAW clock, MIDI, LFOs and panel) is new."
+      ],
+      "different": [
+        ["Locked to your song", "Follows the DAW’s tempo, position and loops at ½, 1 or 2× speed, or runs on its own Free clock."],
+        ["MIDI out, your way", "A note and channel per drum, set velocities for hits and accents, short or step-long notes."],
+        ["Eight LFOs on the CV inputs", "Modulate Map X, Map Y, Chaos, the three fills and Reset, as patch cables would on the module."],
+        ["Reset from MIDI", "Notes on a channel you pick send the pattern back to its first step. Other MIDI passes through."]
+      ],
+      "features": [
+        ["Map of drum patterns", "Map X and Map Y move across the patterns; the pattern view shows where you are and the bar playing."],
+        ["Chaos and Fill", "Chaos adds new random variation every bar. Fill sets how many hits each drum plays."],
+        ["Euclidean mode", "Three Euclidean loops of 1 to 32 sixteenths, with their hits spread evenly."],
+        ["Swing", "The second sixteenth of each eighth comes late; Chaos sets how late."],
+        ["Plays any drum instrument", "Kick, snare and hat start on C1, D1 and F#1, channel 10. Change any of them."],
+        ["Open source", "Full source code under the GPL with every copy."]
+      ],
+      "licence": "gpl",
+      "credits": [
+        ["Pattern engine", "from her open-source Eurorack code", "© 2011–2012 Émilie Gillet", "GPL-3.0 or later"],
+        ["AVR helper library", "random numbers and maths used by the engine", "© 2009 Émilie Gillet", "GPL-3.0"],
+        ["Terrain", "the DAW clock, MIDI, LFOs, panel and plug-in", "© 2026 alittlesound studios", "GPL-3.0 or later"]
+      ],
+      "not_affiliated": "Terrain is an independent project. It is not made, approved or supported by the original module’s maker."
+    },
+    {
+      "slug": "meloddity",
+      "name": "Meloddity",
+      "kind": "MIDI melody generator",
+      "category": "midi",
+      "price": 10,
+      "added": "2026-12-03T12:00",
+      "screenshot": "meloddity.png",
+      "checkout": null,
+      "tagline": "Roll the dice for a melody and a rhythm, shape the odds with twelve faders, and let four LFOs keep the line moving.",
+      "card": "Twelve faders, melody and rhythm dice, harmony, and four LFOs on the rhythm knobs.",
+      "formats": "VST3, Audio Unit MIDI FX, CLAP",
+      "based_on": [
+        "The way Meloddity’s faders, rhythm knobs and dice work was inspired by a Eurorack stochastic sequencer module, working from that module’s published manual.",
+        "Meloddity is written from scratch: it contains no code, text or panel design from the module."
+      ],
+      "different": [
+        ["Four LFOs, one dice", "An LFO on each rhythm knob, synced or free, with one button that rolls new settings for all four."],
+        ["Harmony", "A chance of a second note a 3rd, 4th, 5th, 6th or octave above, always in the key’s scale."],
+        ["Play the key", "Transpose from keys: the note you play becomes the root."],
+        ["Drag MIDI", "Drag a 1–16 bar MIDI clip of what Meloddity plays straight into your song."]
+      ],
+      "features": [
+        ["Melody", "Twelve faders, one per note from the key’s root, set the chance each note is picked. Low and High set the range."],
+        ["Rhythm", "Note value, Variation, Legato and Rest, each with its own dice."],
+        ["Repeatable dice", "The same dice play the same pattern every loop, so moving a fader changes what that roll plays. Realtime rolls every loop."],
+        ["Pattern length", "2 to 64 sixteenths: type it or drag on it."],
+        ["Velocity", "Variation around a base velocity, for lines that breathe."],
+        ["Window sizes", "75, 100, 150 and 200%."]
+      ],
+      "licence": "own",
+      "credits": [
+        ["Meloddity", "the melody engine, plug-in and panel", "© 2026 alittlesound studios", "alittlesound studios licence"]
+      ],
+      "not_affiliated": "Meloddity is an independent project and is not affiliated with or endorsed by the maker of the module that inspired it."
+    },
+    {
+      "slug": "oddstep",
+      "name": "Oddstep",
+      "kind": "Drum sequencer",
+      "category": "midi",
+      "price": 10,
+      "added": "2026-12-02T12:00",
+      "screenshot": "oddstep.png",
+      "checkout": null,
+      "tagline": "A probability drum sequencer: sixteen tracks of up to 64 steps, where every step can roll its own dice.",
+      "card": "Sixteen tracks of up to 64 steps with chance for notes, velocity, gates and ratchets.",
+      "formats": "VST3, Audio Unit MIDI FX, CLAP",
+      "based_on": [
+        "Oddstep’s “controlled chance” ideas were inspired by a discontinued Eurorack sequencer.",
+        "It is written from scratch and uses none of that module’s firmware, manual text or panel design."
+      ],
+      "different": [
+        ["Sixteen tracks", "Each with its own note, MIDI channel, length (polymeter), clock division, direction and swing."],
+        ["Capture and Slip", "Capture loops what you just heard; Slip lets the captured steps slowly drift."],
+        ["Seed", "Lock the dice so every pass plays the same rolls, and Drag MIDI exports exactly those."],
+        ["Drag MIDI", "Drag 1–32 bars of every track, or one track, straight into your DAW."]
+      ],
+      "features": [
+        ["Every step", "Note chance, velocity, gate length, ratchets (1–4 hits, even, speeding up or slowing down), tie and nudge, each with its own chance."],
+        ["Scales", "Any root; major, minors, the modes, pentatonics, blues, whole tone, chromatic or your own."],
+        ["Dice everywhere", "A dice per lane, track or step, with Dice amount, Undo, Freeze and Revert."],
+        ["Pages", "Copy, paste and fill pages of 16 steps for one track or all."],
+        ["Set all steps", "Sliders that set one value across every step of a track."],
+        ["Melodic version", "Oddstep One is the single-track, melodic sibling."]
+      ],
+      "licence": "own",
+      "credits": [
+        ["Oddstep", "the sequencer engine, plug-in and panel", "© 2026 alittlesound studios", "alittlesound studios licence"]
+      ],
+      "not_affiliated": "Oddstep is an independent project and is not made, approved or supported by the makers of the module that inspired it."
+    },
+    {
+      "slug": "oddstep-one",
+      "name": "Oddstep One",
+      "kind": "Melodic sequencer",
+      "category": "midi",
+      "price": 10,
+      "added": "2026-12-02T11:00",
+      "screenshot": "oddstep-one.png",
+      "checkout": null,
+      "tagline": "One track of up to 64 steps, all on screen at once, with all of Oddstep’s chance, ratchet, scale and dice controls.",
+      "card": "One track of up to 64 steps, all on screen, with Oddstep’s chance controls.",
+      "formats": "VST3, Audio Unit MIDI FX, CLAP",
+      "based_on": [
+        "Oddstep One is the single-track, melodic version of Oddstep, whose “controlled chance” ideas were inspired by a discontinued Eurorack sequencer.",
+        "It is written from scratch and uses none of that module’s firmware, manual text or panel design."
+      ],
+      "different": [
+        ["All 64 steps at once", "Four rows of 16, all visible: no paging to see your line."],
+        ["Drum or melodic", "Switch the track between a single drum note and a melodic line with pitch per step."],
+        ["Row tools", "Copy a row, paste it to another, or fill every row from one."],
+        ["Drag MIDI", "Drag the line straight into your DAW as a MIDI clip."]
+      ],
+      "features": [
+        ["Chance per step", "Note chance, velocity, gate, ratchets, tie and nudge, each with its own odds."],
+        ["Pitch and scale", "Pitch per step, kept in any scale you choose."],
+        ["Track settings", "MIDI channel, note and Learn, clock division, direction and swing."],
+        ["Dice", "Randomize a lane, the track or a step, with Undo, Freeze and Revert."]
+      ],
+      "licence": "own",
+      "credits": [
+        ["Oddstep One", "the single-track build of Oddstep", "© 2026 alittlesound studios", "alittlesound studios licence"]
+      ],
+      "not_affiliated": "Oddstep One is an independent project and is not made, approved or supported by the makers of the module that inspired it."
+    },
+    {
+      "slug": "oddarp",
+      "name": "OddArp",
+      "kind": "Arpeggiator",
+      "category": "midi",
+      "price": 10,
+      "added": "2026-12-02T10:00",
+      "screenshot": "oddarp.png",
+      "checkout": null,
+      "tagline": "A probability arpeggiator where every note rolls its own dice: octave jumps, ratchet ranges, gate changes and ties.",
+      "card": "Every note rolls its own dice: octave jumps, ratchet ranges, gate changes and ties.",
+      "formats": "VST3, Audio Unit MIDI FX, CLAP",
+      "based_on": [
+        "OddArp is from the same family as Oddstep. Its ratchet repeat ranges were inspired by a hardware synthesizer’s arpeggiator, and its Capture by a Eurorack random looping sequencer.",
+        "It is written from scratch and contains no code, text or panel design from either."
+      ],
+      "different": [
+        ["Chance on every note", "Octave jumps, ratchets with a range of repeats, gate changes and ties, each with its own odds."],
+        ["Lanes", "1–32 step lanes that loop on their own and shape the chances as the arp plays."],
+        ["Capture and Slip", "Loop the last notes you heard, and let some of them roll afresh each time round."],
+        ["Drag MIDI", "Drag 1–16 bars of the arp straight into your DAW."]
+      ],
+      "features": [
+        ["Arp modes", "Up, Down, Up/Down, Down/Up, Converge, Diverge, As played, Random, Chord and Pinky up."],
+        ["Rate and octaves", "1/4 to 1/32 with triplets and dotted values; 1–4 octaves up, down or both."],
+        ["Feel", "Gate, swing, velocity as played or fixed, Hold, Retrigger."],
+        ["Dice", "A dice per card and lane, Dice amount, Seed lock, Undo, Freeze and Revert."]
+      ],
+      "licence": "own",
+      "credits": [
+        ["OddArp", "the arpeggiator engine, plug-in and panel", "© 2026 alittlesound studios", "alittlesound studios licence"]
+      ],
+      "not_affiliated": "OddArp is an independent project, not affiliated with the makers of the instruments that inspired it."
+    },
+    {
+      "slug": "fmdrum81",
+      "name": "FMDrum81",
+      "kind": "Drum machine",
+      "category": "instruments",
+      "price": 20,
+      "added": "2026-11-29T12:00",
+      "screenshot": null,
+      "checkout": null,
+      "tagline": "The LXR-02’s six-voice FM drum engine and sequencer, running inside your DAW on one big panel with no menu diving.",
+      "card": "The LXR-02 firmware’s six-voice drum engine and sequencer, on one big panel.",
+      "formats": "VST3, Audio Unit, CLAP",
+      "based_on": [
+        "FMDrum81 is built on the open-source LXR-02 firmware by Erica Synths, originally written by Julian Schmidt of Sonic Potions. The firmware’s own sound engine and sequencer run inside the plug-in, so the voices, effects and sequencer behave like the hardware’s.",
+        "It is a modified version of that firmware, not official Erica Synths software. It reads and writes LXR-02 kit files."
+      ],
+      "different": [
+        ["Everything on screen", "A full-size panel with every parameter of the selected voice visible at once. No menu diving."],
+        ["Three more FX buses", "Four buses instead of one, each an insert or a send, plus a master channel with its own insert effect."],
+        ["Sequencer extras", "Per-lane play direction and a chance for every ratchet."],
+        ["Randomizers with undo", "For each parameter group, voice or everything, with an amount control and beat randomizers per track."]
+      ],
+      "features": [
+        ["Six voices", "Three FM/virtual-analog drums, snare/clap, cymbal and hi-hat, each with oscillator, FM, transient, filter, envelopes, LFO, drive and bit reduction."],
+        ["Effects", "Distortion, ring modulator, compressor or delay on each of four buses."],
+        ["Sequencer", "7 tracks × 64 steps × 64 patterns. Velocity, note, probability, ratchets, micro-timing and two parameter locks per step."],
+        ["Song tools", "Euclidean generator, shuffle, roll, kit morphing, pattern chaining and song mode."],
+        ["DAW friendly", "Follows tempo, transport and loops; every sound parameter automatable; export or drag patterns as MIDI."],
+        ["LXR-02 kits", "Import and export .SND kit files."]
+      ],
+      "licence": "gpl",
+      "credits": [
+        ["Sound engine and sequencer", "the LXR-02 firmware (originally by Julian Schmidt / Sonic Potions)", "© 2012–2026 Erica Synths", "GPL-3.0-only"],
+        ["FMDrum81", "the desktop port, plug-in, panel, lane direction, ratchet chance, randomizers and MIDI export", "© 2026 alittlesound studios", "GPL-3.0-only"]
+      ],
+      "not_affiliated": "FMDrum81 is not official Erica Synths software and is not made, approved or supported by Erica Synths. “Erica Synths”, “LXR” and “LXR-02” are their trademarks, used only to say truthfully where the engine comes from."
+    },
+    {
+      "slug": "halo",
+      "name": "Halo",
+      "kind": "Resonator instrument",
+      "category": "instruments",
+      "price": 10,
+      "added": "2026-11-30T12:00",
+      "screenshot": null,
+      "checkout": null,
+      "tagline": "Six resonator models, from struck modal bars to sympathetic strings and chords, played from MIDI with up to four voices.",
+      "card": "Six resonator models played from MIDI, up to four voices, eight LFOs.",
+      "formats": "VST3, Audio Unit, CLAP",
+      "based_on": [
+        "Halo’s sound engine is the open-source code of a Eurorack resonator module by Émilie Gillet, checked sample for sample against the original.",
+        "It began as Halo for the Akai MPC, our earlier conversion; this is its desktop version, with the same engine and every control on one panel."
+      ],
+      "different": [
+        ["Play it from MIDI", "One, two or four voices, played from your keyboard or piano roll."],
+        ["Eight LFOs", "Tempo-synced or free, up to audio rate, on any control."],
+        ["See the modulation", "Small numbered squares next to each knob show which LFOs move it."],
+        ["One panel", "Every control at once, with the LFOs in a drawer underneath."]
+      ],
+      "features": [
+        ["Six models", "Modal, Sympathetic Strings, Inharmonic String, FM Voice, Quantized Chords and String + Reverb."],
+        ["Attenuverters", "Set how far, and which way, each LFO pushes each knob."],
+        ["Velocity", "Harder notes strike the resonator harder."],
+        ["Universal", "Apple Silicon and Intel, macOS 11 or later."]
+      ],
+      "licence": "credited",
+      "credits": [
+        ["Resonator sound engine", "from her open-source Eurorack code", "© 2012–2015 Émilie Gillet", "MIT"],
+        ["Engine interface and sample-rate converter", "from the open-mpc project", "© 2026 sd88me", "MIT"],
+        ["Halo", "the panel, attenuverters, LFOs, MIDI playing and plug-in", "© 2026 alittlesound studios", "alittlesound studios licence"]
+      ],
+      "not_affiliated": "Halo is an independent project, inspired by an open-source Eurorack resonator module. It is not made, approved or supported by the module’s makers."
+    },
+    {
+      "slug": "alloy",
+      "name": "Alloy",
+      "kind": "Modal synth",
+      "category": "instruments",
+      "price": 10,
+      "added": "2026-11-30T11:00",
+      "screenshot": null,
+      "checkout": null,
+      "tagline": "A modal synthesis voice: bow, blow and strike exciters ringing a resonator, from soft plucks to howling drones.",
+      "card": "Bow, blow and strike exciters into a resonator, sixteen LFOs.",
+      "formats": "VST3, Audio Unit, CLAP",
+      "based_on": [
+        "Alloy’s sound engine is the open-source code of a Eurorack modal synthesis module by Émilie Gillet, checked sample for sample against the original, hidden Dark Voice included.",
+        "It began as Alloy for the Akai MPC, our earlier conversion; this is its desktop version, with both pages on one panel."
+      ],
+      "different": [
+        ["Play it from MIDI", "Notes play the voice, with PLAY and HOLD around it."],
+        ["Sixteen LFOs", "Tempo-synced or free, up to audio rate, switchable per control."],
+        ["Smart randomize", "Randomize all keeps the result playable: always something ringing, never endless."],
+        ["One panel", "The exciter on the left in columns, the resonator on the right."]
+      ],
+      "features": [
+        ["Exciters", "Bow, blow and strike, mixed freely."],
+        ["Resonators", "Modal, String, Sympathetic Strings and the hidden Dark Voice."],
+        ["Init all", "Click twice to put every setting back to its default."],
+        ["Universal", "Apple Silicon and Intel, macOS 11 or later."]
+      ],
+      "licence": "credited",
+      "credits": [
+        ["Modal synthesis engine", "from her open-source Eurorack code", "© 2012–2020 Émilie Gillet", "MIT"],
+        ["Engine interface and sample-rate converter", "from the open-mpc project", "© 2026 sd88me", "MIT"],
+        ["Alloy", "the knobs, attenuverters, LFOs, MIDI playing and plug-in", "© 2026 alittlesound studios", "alittlesound studios licence"]
+      ],
+      "not_affiliated": "Alloy is an independent project, inspired by an open-source Eurorack modal synthesis module. It is not made, approved or supported by the module’s makers."
+    },
+    {
+      "slug": "knots",
+      "name": "Knots",
+      "kind": "Oscillator voice",
+      "category": "instruments",
+      "price": 10,
+      "added": "2026-11-30T10:00",
+      "screenshot": null,
+      "checkout": null,
+      "tagline": "48 digital oscillator models on a segment display, up to four notes at once, with an envelope, bit crushing and scales.",
+      "card": "48 oscillator models on a segment display, up to four notes, eight LFOs.",
+      "formats": "VST3, Audio Unit, CLAP",
+      "based_on": [
+        "Knots’ sound engine is the open-source code of a Eurorack macro-oscillator module by Émilie Gillet, checked sample for sample against the original.",
+        "It began as Knots for the Akai MPC, our earlier conversion; this is its desktop version, with every page on one panel."
+      ],
+      "different": [
+        ["Up to four notes", "Play chords from MIDI instead of a single voice."],
+        ["Eight LFOs", "Tempo-synced or free, up to audio rate."],
+        ["Decay as a destination", "LFOs can sweep the envelope’s decay, new on the desktop."],
+        ["One panel", "Oscillator, envelope and setup together; click the display to pick a model."]
+      ],
+      "features": [
+        ["48 models", "From analog shapes to FM, formants, physical models and noise."],
+        ["Envelope", "Attack and decay on the level and any destination."],
+        ["Lo-fi", "Bit and sample-rate reduction."],
+        ["Scales", "Keep the pitch in a scale."]
+      ],
+      "licence": "credited",
+      "credits": [
+        ["Oscillator sound engine", "from her open-source Eurorack code", "© 2012–2020 Émilie Gillet", "MIT"],
+        ["Engine interface and sample-rate converter", "from the open-mpc project", "© 2026 sd88me", "MIT"],
+        ["Knots", "the voices, envelope, attenuverters, LFOs, MIDI playing and plug-in", "© 2026 alittlesound studios", "alittlesound studios licence"]
+      ],
+      "not_affiliated": "Knots is an independent project, inspired by an open-source Eurorack oscillator module. It is not made, approved or supported by the module’s makers."
+    },
+    {
+      "slug": "mist",
+      "name": "Mist",
+      "kind": "Texture effect",
+      "category": "effects",
+      "price": 10,
+      "added": "2026-11-30T09:00",
+      "screenshot": null,
+      "checkout": null,
+      "tagline": "Granular, stretch, looping delay and spectral modes with freeze: turn any sound into clouds, drones and shimmering textures.",
+      "card": "Granular, stretch, looping delay and spectral modes with freeze, twelve LFOs.",
+      "formats": "VST3, Audio Unit, CLAP",
+      "based_on": [
+        "Mist’s texture engine is the open-source code of a Eurorack granular texture module by Émilie Gillet, checked sample for sample against the original.",
+        "It began as Mist for the Akai MPC, our earlier conversion; this is its desktop version, with every page on one panel."
+      ],
+      "different": [
+        ["It listens to MIDI", "Notes can set the pitch it follows, or press TRIG for you."],
+        ["Twelve LFOs", "Tempo-synced or free, up to audio rate, switchable per control."],
+        ["See the modulation", "Numbered squares show which LFOs move each knob."],
+        ["One panel", "Every page at once, with the LFOs in a drawer underneath."]
+      ],
+      "features": [
+        ["Four modes", "Granular, stretch, looping delay and spectral."],
+        ["Freeze", "Hold the buffer and play with what’s in it."],
+        ["Four buffer qualities", "From clean to lo-fi."],
+        ["Pitch Follow", "Follow a root note, or the notes you play."]
+      ],
+      "licence": "credited",
+      "credits": [
+        ["Texture sound engine", "from her open-source Eurorack code", "© 2012–2019 Émilie Gillet", "MIT"],
+        ["Engine interface and sample-rate converter", "from the open-mpc project", "© 2026 sd88me", "MIT"],
+        ["Mist", "the engine around the processor, attenuverters, LFOs, Pitch Follow, MIDI and plug-in", "© 2026 alittlesound studios", "alittlesound studios licence"]
+      ],
+      "not_affiliated": "Mist is an independent project, inspired by an open-source Eurorack texture module. It is not made, approved or supported by the module’s makers."
+    },
+    {
+      "slug": "droplets",
+      "name": "Droplets",
+      "kind": "Granular effect",
+      "category": "effects",
+      "price": 10,
+      "added": "2026-11-30T08:00",
+      "screenshot": null,
+      "checkout": null,
+      "tagline": "Grains or delay taps from a live buffer, with Seed and Freeze and four recording qualities from clean digital to worn cassette.",
+      "card": "Grains or delay taps from a live buffer, four tape-to-digital qualities, twelve LFOs.",
+      "formats": "VST3, Audio Unit, CLAP",
+      "based_on": [
+        "Droplets’ engine is the open-source code of a Eurorack granular processor module by Émilie Gillet, checked sample for sample against the original.",
+        "It began as Droplets for the Akai MPC, our earlier conversion; this is its desktop version, with every page on one panel."
+      ],
+      "different": [
+        ["It listens to MIDI", "Notes can set the pitch it follows, or play SEED to start grains and clock the delay."],
+        ["Twelve LFOs", "Tempo-synced or free, up to audio rate, switchable per control."],
+        ["See the modulation", "Numbered squares show which LFOs move each control."],
+        ["One panel", "Every page at once; the labels change with the mode, as on the module."]
+      ],
+      "features": [
+        ["Grains or delay", "Turn Size fully right for a multi-tap delay."],
+        ["Seed and Freeze", "Start grains by hand and hold the buffer."],
+        ["Four qualities", "Clean digital to worn cassette, wobble included."],
+        ["Pitch Follow", "Follow a root note, or the notes you play."]
+      ],
+      "licence": "credited",
+      "credits": [
+        ["Sound engine", "from her open-source Eurorack code", "© 2012–2021 Émilie Gillet", "MIT"],
+        ["Engine interface and sample-rate converter", "from the open-mpc project", "© 2026 sd88me", "MIT"],
+        ["Droplets", "the engine around the processor, attenuverters, LFOs, Seed and Freeze, Pitch Follow, MIDI and plug-in", "© 2026 alittlesound studios", "alittlesound studios licence"]
+      ],
+      "not_affiliated": "Droplets is an independent project, inspired by an open-source Eurorack granular processor module. It is not made, approved or supported by the module’s makers."
+    }
+  ]
+}
