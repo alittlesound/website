@@ -209,7 +209,7 @@ def home():
 
 <section class="cream band" id="catalog"><div class="wrap">
   <div class="section-head">
-    <div><h2>All plug-ins</h2><p>$10 each · drum machines $20 · VST3, AU and CLAP for Mac</p></div>
+    <div><h2>All plug-ins</h2><p>From $5 · drum machines $20 · Mac and Windows</p></div>
     {chips(pg, "all")}
   </div>
   <div class="grid grid-fill">{cards}</div>
@@ -230,8 +230,8 @@ def home():
 </div></section>
 
 <section class="band-tight" style="border-top:1px solid var(--green-line)"><div class="wrap grid">
-  <div><h3>VST3, AU and CLAP</h3><p class="muted">Logic Pro, Ableton Live, Bitwig, Reaper and other hosts.</p></div>
-  <div><h3>Apple Silicon and Intel</h3><p class="muted">Universal builds for macOS 11 or later. Windows versions are on the way.</p></div>
+  <div><h3>VST3, AU and CLAP</h3><p class="muted">Logic Pro, Ableton Live, Bitwig, Reaper, FL Studio and other hosts.</p></div>
+  <div><h3>Mac and Windows</h3><p class="muted">Every release comes for both. Mac builds are universal (Apple Silicon and Intel), signed and notarized by Apple.</p></div>
   <div><h3>Instant download</h3><p class="muted">Your download link and licence key arrive by email right after checkout.</p></div>
   <div><h3>Taxes handled</h3><p class="muted">Checkout by Polar, which adds the right sales tax or VAT for your country.</p></div>
 </div></section>'''
@@ -247,7 +247,7 @@ def catalog(cat=None):
     body = f'''<section class="band"><div class="wrap">
   <p class="eyebrow">Plug-ins</p>
   <h1 style="margin-bottom:14px">{e(title)}</h1>
-  <p class="lead">{e(hint)}. $10 each, drum machines $20.</p>
+  <p class="lead">{e(hint)}. For Mac and Windows.</p>
 </div></section>
 <section class="cream band"><div class="wrap">
   <div class="section-head"><p>{len(items)} plug-in{"s" if len(items) != 1 else ""}</p>{chips(pg, cat or "all")}</div>
@@ -288,7 +288,7 @@ def product(p):
       <a class="btn btn-cream" href="{buy_href(p)}">Buy — {price(p)}</a>
       <a href="#features">See what it does</a>
     </div>
-    <p class="buy-note">Mac now, Windows soon · {note}</p>
+    <p class="buy-note">Mac and Windows · {note}</p>
   </div>
   <div class="shot">{shot(pg, p, p["name"] + " screenshot or short video")}</div>
 </div></section>
@@ -344,8 +344,8 @@ def product(p):
     <h2 style="margin-bottom:22px">Requirements</h2>
     <dl class="specs">
       <dt>Formats</dt><dd>{e(p["formats"])}</dd>
-      <dt>Mac</dt><dd>macOS 11 or later, Apple Silicon and Intel</dd>
-      <dt>Windows</dt><dd>Coming soon</dd>
+      <dt>Mac</dt><dd>macOS 11 or later, Apple Silicon and Intel, signed and notarized</dd>
+      <dt>Windows</dt><dd>Windows 10 or 11, 64-bit (VST3 and CLAP)</dd>
       <dt>Tested in</dt><dd>Logic Pro, Ableton Live</dd>
       <dt>Help</dt><dd><a href="{pg.url("support")}">Install guide and FAQ</a></dd>
     </dl>
@@ -421,6 +421,7 @@ def support():
   <p class="lead">Stuck? Most answers are below. If not, email <a href="{mailto("Support")}">{e(SITE["email"])}</a> and we’ll help.</p>
 
   <h2>Installing on a Mac</h2>
+  <p>Mac downloads are signed and notarized by Apple, so they open without security warnings.</p>
   <ol>
     <li>Open the download (a .zip) to get the plug-in files.</li>
     <li>Copy each file into its folder. In Finder choose <strong>Go → Go to Folder…</strong> and paste the path:
@@ -434,16 +435,22 @@ def support():
   </ol>
   <div class="notice"><p>MIDI plug-ins (Oddstep, Oddstep One, OddArp, Meloddity, Terrain) appear in Logic under <strong>MIDI FX</strong>, not Instruments. In Ableton Live, load the VST3 on a MIDI track before your instrument.</p></div>
 
-  <h2>Windows</h2>
-  <p>Windows versions are on the way. Buy once and you’ll get them free when they’re out.</p>
+  <h2>Installing on Windows</h2>
+  <ol>
+    <li>Unzip the download.</li>
+    <li>Copy the <code>.vst3</code> file to <code>C:\\Program Files\\Common Files\\VST3</code> and the <code>.clap</code> file to <code>C:\\Program Files\\Common Files\\CLAP</code>.</li>
+    <li>Restart your DAW, or ask it to rescan plug-ins.</li>
+  </ol>
+  <p>Every purchase includes both the Mac and Windows versions.</p>
 
   <h2 id="purchases">Your purchases</h2>
   <p>Your download link and licence key arrive by email right after checkout. Lost them? Use the <strong>Your purchases</strong> link at the top of every page, sign in with the email you bought with, and download again any time.</p>
 
   <h2>Questions</h2>
   <div class="faq">
-    <details><summary>Which DAWs does it work in?</summary><p>Any Mac host that loads VST3, Audio Unit or CLAP plug-ins. We test every release in Logic Pro and Ableton Live.</p></details>
-    <details><summary>Does it run natively on Apple Silicon?</summary><p>Yes. Every plug-in is a universal build for Apple Silicon and Intel Macs, macOS 11 or later.</p></details>
+    <details><summary>Which DAWs does it work in?</summary><p>Any host that loads VST3, Audio Unit (Mac) or CLAP plug-ins. We test every release in Logic Pro and Ableton Live.</p></details>
+    <details><summary>Does it run natively on Apple Silicon?</summary><p>Yes. Every Mac plug-in is a universal build for Apple Silicon and Intel, macOS 11 or later, signed and notarized by Apple.</p></details>
+    <details><summary>Do I get both Mac and Windows?</summary><p>Yes. One purchase covers both, and every release comes out for both at the same time.</p></details>
     <details><summary>Do updates cost anything?</summary><p>No. Updates to a plug-in you own are free. Download them from Your purchases.</p></details>
     <details><summary>Can I get a refund?</summary><p>See our <a href="{pg.url("legal/refunds")}">refund policy</a>, or email us.</p></details>
     <details><summary>Why do some plug-ins come with source code?</summary><p>They are based on GPL code, which means every buyer also gets the source. See <a href="{pg.url("open-source")}">Open source</a>.</p></details>
