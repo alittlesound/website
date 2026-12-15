@@ -1,0 +1,38 @@
+{
+  "_about": "Bundles on the Bundles page, in this order. plugins: the slugs in data/plugins.json. price in dollars, matching Polar. checkout: the Polar checkout link (null until it exists; the button then says Coming soon).",
+  "bundles": [
+    {
+      "slug": "everything",
+      "name": "Everything bundle",
+      "price": 75,
+      "checkout": null,
+      "blurb": "All 14 plug-ins: drum machines, Eurorack-style instruments and effects, and every MIDI tool.",
+      "plugins": ["crunchbaby", "fmdrum81", "alloy", "halo", "knots", "droplets", "mist", "ebb", "orbs", "terrain",
+                  "oddstep", "oddstep-one", "oddarp", "meloddity"]
+    },
+    {
+      "slug": "eurorack-style",
+      "name": "Eurorack-style bundle",
+      "price": 32,
+      "checkout": null,
+      "blurb": "The eight plug-ins built on the open-source code of Émilie Gillet’s Eurorack modules: a resonator, a modal synth, an oscillator voice, texture and granular effects, slopes, random melodies and topographic drums.",
+      "plugins": ["alloy", "halo", "knots", "droplets", "mist", "ebb", "orbs", "terrain"]
+    },
+    {
+      "slug": "drum-machines",
+      "name": "Drum machine bundle",
+      "price": 25,
+      "checkout": null,
+      "blurb": "Both drum machines: CrunchBaby’s gritty four voices and FMDrum81’s six-voice FM engine.",
+      "plugins": ["crunchbaby", "fmdrum81"]
+    },
+    {
+      "slug": "odd",
+      "name": "Odd bundle",
+      "price": 32,
+      "checkout": null,
+      "blurb": "The four pattern makers: Oddstep, Oddstep One, OddArp and Meloddity.",
+      "plugins": ["oddstep", "oddstep-one", "oddarp", "meloddity"]
+    }
+  ]
+}

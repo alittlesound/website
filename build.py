@@ -23,6 +23,8 @@ PLUGINS = json.loads((ROOT / "data/plugins.json").read_text())["plugins"]
 CATS = SITE["categories"]
 CAT_BY_ID = {c["id"]: c for c in CATS}
 NEWEST = sorted(PLUGINS, key=lambda p: p["added"], reverse=True)
+BUNDLES = json.loads((ROOT / "data/bundles.json").read_text())["bundles"]
+BY_SLUG = {p["slug"]: p for p in PLUGINS}
 
 
 def e(s):
@@ -88,6 +90,7 @@ def header(pg, current):
               <button class="nav-btn" type="button" aria-expanded="false" aria-haspopup="true">Plug-ins {CHEV_RIGHT}</button>
               <ul class="flyout">{flyout}</ul>
             </li>
+            <li><a href="{pg.url("bundles")}">Bundles <span class="tag">SAVE {max(bundle_saving(b)[1] for b in BUNDLES)}%</span></a></li>
             <li><a href="{pg.url("editors")}">Synth editors <span class="tag">SOON</span></a></li>
             <li><a class="all" href="{pg.url("plugins")}">Everything we make</a></li>
           </ul>
@@ -220,7 +223,7 @@ def home():
 
 <section class="cream band" id="catalog"><div class="wrap">
   <div class="section-head">
-    <div><h2>All plug-ins</h2><p>From ${min(x["price"] for x in PLUGINS if x.get("price") is not None)} · drum machines ${max(x["price"] for x in PLUGINS if x["kind"] == "Drum machine")} · Mac and Windows</p></div>
+    <div><h2>All plug-ins</h2><p>From ${min(x["price"] for x in PLUGINS if x.get("price") is not None)} · drum machines ${max(x["price"] for x in PLUGINS if x["kind"] == "Drum machine")} · <a href="{pg.url("bundles")}">Save with bundles</a> · Mac and Windows</p></div>
     {chips(pg, "all")}
   </div>
   <div class="grid grid-fill">{cards}</div>
@@ -247,6 +250,53 @@ def home():
   <div><h3>Taxes handled</h3><p class="muted">Checkout by Polar, which adds the right sales tax or VAT for your country.</p></div>
 </div></section>'''
     write("", layout(pg, "", "Sequencers, drum machines, instruments and effects for your DAW, from alittlesound studios.", "home", body))
+
+
+def bundle_saving(b):
+    """(dollars saved, percent saved) against buying the bundle's plug-ins one by one."""
+    separately = sum(BY_SLUG[s]["price"] for s in b["plugins"])
+    return separately - b["price"], round(100 * (separately - b["price"]) / separately)
+
+
+def in_bundles(pg, p):
+    """'Also in the Drum machine bundle ($25 for 2)' under a plug-in's buy button."""
+    links = [f'<a href="{pg.url("bundles")}#{b["slug"]}">{e(b["name"])}</a> (${b["price"]} for {len(b["plugins"])})'
+             for b in BUNDLES if p["slug"] in b["plugins"]]
+    return f'<p>Also in the {" and the ".join(links)}.</p>' if links else ""
+
+
+def bundles():
+    pg = Page("bundles")
+    out = []
+    for b in BUNDLES:
+        saved, pct = bundle_saving(b)
+        items = "".join(
+            f'<li><a href="{pg.url("plugins/" + s)}"><span class="mini">{shot(pg, BY_SLUG[s])}</span>'
+            f'<span><strong>{e(BY_SLUG[s]["name"])}</strong><small>{e(BY_SLUG[s]["kind"])} · ${BY_SLUG[s]["price"]}</small></span></a></li>'
+            for s in b["plugins"])
+        btn = (f'<a class="btn btn-orange" href="{e(b["checkout"])}">Buy — ${b["price"]}</a>' if b.get("checkout")
+               else '<span class="btn btn-orange is-soon" aria-disabled="true">Coming soon</span>')
+        out.append(f'''<article class="bundle" id="{e(b["slug"])}">
+  <div class="bundle-head">
+    <div>
+      <h2>{e(b["name"])}</h2>
+      <p>{e(b["blurb"])}</p>
+    </div>
+    <div class="bundle-buy">
+      <p class="price">${b["price"]}</p>
+      <p class="save">{len(b["plugins"])} plug-ins · ${saved + b["price"]} separately · save ${saved} ({pct}%)</p>
+      {btn}
+    </div>
+  </div>
+  <ul class="bundle-items">{items}</ul>
+</article>''')
+    body = f'''<section class="band"><div class="wrap">
+  <p class="eyebrow">Bundles</p>
+  <h1 style="margin-bottom:14px">Bundles</h1>
+  <p class="lead">Get several plug-ins for less. You get a licence key for each plug-in in one email, and all of them in your purchases. For Mac and Windows.</p>
+</div></section>
+<section class="cream band"><div class="wrap bundle-list">{"".join(out)}</div></section>'''
+    write("bundles", layout(pg, "Bundles", "Bundles of alittlesound studios plug-ins, for less than buying them one by one.", "products", body))
 
 
 def catalog(cat=None):
@@ -378,6 +428,7 @@ def product(p):
     <p style="margin:0">{e(p["name"])}</p>
     <p class="price{" price-soon" if p.get("price") is None else ""}">{price(p)}</p>
     <a class="btn btn-orange" href="{buy_href(p)}">{buy_label(p, short=True)}</a>
+    {in_bundles(pg, p)}
     <p>Download link and licence key arrive by email{" with the source code" if p["licence"] == "gpl" else ""}. Sales tax or VAT is added at checkout.</p>
   </div>
 </div></section>'''
@@ -615,6 +666,7 @@ def main():
         shutil.copy(ROOT / "CNAME", OUT / "CNAME")
     home()
     catalog()
+    bundles()
     for c in CATS:
         catalog(c["id"])
     for p in PLUGINS:
