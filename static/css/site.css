@@ -236,3 +236,8 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--green-deep)
 .site-footer .wrap { padding-top: 28px; padding-bottom: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--cream-muted); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .site-footer a { color: var(--cream-muted); }
+
+/* product demo videos */
+.demo-video { margin: 0; max-width: 960px; }
+.demo-video video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--green-line); background: #000; }
+.demo-video figcaption { margin-top: 10px; color: var(--cream-muted); font-size: 14px; }
