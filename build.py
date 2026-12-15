@@ -246,7 +246,7 @@ def home():
 <section class="band-tight" style="border-top:1px solid var(--green-line)"><div class="wrap grid">
   <div><h3>VST3, AU and CLAP</h3><p class="muted">Logic Pro, Ableton Live, Bitwig, Reaper, FL Studio and other hosts.</p></div>
   <div><h3>Mac and Windows</h3><p class="muted">Every release comes for both. Mac builds are universal (Apple Silicon and Intel), signed and notarized by Apple.</p></div>
-  <div><h3>Instant download</h3><p class="muted">Your download link and licence key arrive by email right after checkout.</p></div>
+  <div><h3>Try before you buy</h3><p class="muted">Every plug-in is a free download that runs in demo mode. Buy a licence key to unlock it; the key arrives by email right after checkout.</p></div>
   <div><h3>Taxes handled</h3><p class="muted">Checkout by Polar, which adds the right sales tax or VAT for your country.</p></div>
 </div></section>'''
     write("", layout(pg, "", "Sequencers, drum machines, instruments and effects for your DAW, from alittlesound studios.", "home", body))
@@ -339,7 +339,7 @@ def product(p):
     credits = "".join(f'<li><strong>{e(w)}</strong>: {e(d)}. {e(c)}. <span class="lic">{e(l)}</span></li>'
                       for w, d, c, l in p["credits"])
     is_new = p in NEWEST[:2]
-    note = "Download and licence key by email · Tax handled by Polar" if p.get("checkout") else "Available soon · Download and licence key by email"
+    note = "Free demo download · Licence key by email · Tax handled by Polar" if p.get("checkout") else "Available soon · Free demo download · Licence key by email"
     manual_link = manual_nav = manual_help = ""
     if has_manual(p):
         murl = pg.url(manual_path(p))
@@ -429,11 +429,31 @@ def product(p):
     <p class="price{" price-soon" if p.get("price") is None else ""}">{price(p)}</p>
     <a class="btn btn-orange" href="{buy_href(p)}">{buy_label(p, short=True)}</a>
     {in_bundles(pg, p)}
-    <p>Download link and licence key arrive by email{" with the source code" if p["licence"] == "gpl" else ""}. Sales tax or VAT is added at checkout.</p>
+    <p>Your licence key arrives by email right after checkout. Sales tax or VAT is added at checkout.</p>
+    {downloads(p)}
   </div>
 </div></section>'''
     write(pg.path, layout(pg, p["name"], f'{p["name"]}: {p["tagline"]}', "products", body))
 
+
+def downloads(p):
+    """The free demo download for a plug-in page: Mac and Windows buttons, or a note until the zips are public."""
+    d = p.get("downloads") or {}
+    if p.get("demo") == "midi":
+        limit = "stops its notes for about 2 seconds every 30 seconds"
+    else:
+        limit = "goes silent for about 2 seconds every 30 seconds"
+    if p.get("demo_drag_locked"):
+        limit += ", and Drag MIDI is locked"
+    src = " The source code is in the download." if p["licence"] == "gpl" else ""
+    links = "".join(f'<a class="btn btn-line" href="{e(d[k])}">Download for {n}</a>'
+                    for k, n in (("mac", "Mac"), ("windows", "Windows")) if d.get(k))
+    head = (f'<div class="dl-buttons">{links}</div>' if links
+            else '<p class="dl-soon"><strong>Free demo download coming soon.</strong></p>')
+    return f'''<div class="demo-dl">
+      {head}
+      <p>Free to try: until you enter a licence key, {e(p["name"])} {limit}. Everything else works.{src}</p>
+    </div>'''
 
 # ---------------------------------------------------------------------------------------------- manuals
 # Each plug-in's user manual is manuals/<slug>.md (the same text as the PDF in static/manuals/), shown at
@@ -590,7 +610,10 @@ def support():
   <p>Every purchase includes both the Mac and Windows versions.</p>
 
   <h2 id="purchases">Your purchases</h2>
-  <p>Your download link and licence key arrive by email right after checkout. Lost them? Use the <strong>Your purchases</strong> link at the top of every page, sign in with the email you bought with, and download again any time.</p>
+  <p>Your licence key arrives by email right after checkout. Lost it? Use the <strong>Your purchases</strong> link at the top of every page and sign in with the email you bought with to see your keys. One key works on 3 computers; you can deactivate a computer there yourself to move the key to a new one.</p>
+
+  <h2 id="demo">Demo mode</h2>
+  <p>Every plug-in is a free download from its page here. Until you enter a licence key it runs in demo mode: everything works, including saving with your project, but audio plug-ins go silent for about 2 seconds every 30 seconds, and MIDI plug-ins stop their notes for the same 2 seconds. On OddArp, Oddstep, Oddstep One and Meloddity, Drag MIDI is locked too. Enter your key in the plug-in to unlock it; there is nothing new to download.</p>
 
   <h2 id="manuals">User manuals</h2>
   <p>Every plug-in has a full manual: installing, every control, using it in your DAW, and what to do if something goes wrong. Read it here or download the PDF.</p>
@@ -601,7 +624,7 @@ def support():
     <details><summary>Which DAWs does it work in?</summary><p>Any host that loads VST3, Audio Unit (Mac) or CLAP plug-ins. We test every release in Logic Pro and Ableton Live.</p></details>
     <details><summary>Does it run natively on Apple Silicon?</summary><p>Yes. Every Mac plug-in is a universal build for Apple Silicon and Intel, macOS 11 or later, signed and notarized by Apple.</p></details>
     <details><summary>Do I get both Mac and Windows?</summary><p>Yes. One purchase covers both, and every release comes out for both at the same time.</p></details>
-    <details><summary>Do updates cost anything?</summary><p>No. Updates to a plug-in you own are free. Download them from Your purchases.</p></details>
+    <details><summary>Do updates cost anything?</summary><p>No. Updates are free: download the latest version from the plug-in’s page, and your licence key keeps working.</p></details>
     <details><summary>Can I get a refund?</summary><p>See our <a href="{pg.url("legal/refunds")}">refund policy</a>, or email us.</p></details>
     <details><summary>Why do some plug-ins come with source code?</summary><p>They are based on GPL code, which means every buyer also gets the source. See <a href="{pg.url("open-source")}">Open source</a>.</p></details>
   </div>

@@ -1,5 +1,5 @@
 {
-  "_about": "Every plug-in on the site. The two with the latest 'added' show on the home page. category: instruments | effects | midi. licence: own | credited | gpl. checkout: the Polar checkout link (null until it exists).",
+  "_about": "Every plug-in on the site. The two with the latest 'added' show on the home page. category: instruments | effects | midi. licence: own | credited | gpl. checkout: the Polar checkout link for the licence key (null until it exists). downloads: the public zip links {mac, windows} (null until they exist; the plug-in runs in demo mode until a key is entered). demo: audio | midi (what demo mode interrupts). demo_drag_locked: true where Drag MIDI is locked in demo mode.",
   "plugins": [
     {
       "slug": "crunchbaby",
@@ -83,7 +83,12 @@
           "poster": "crunchbaby-demo.jpg",
           "caption": "A pattern on CrunchBaby, tweaked live in Ableton Live (52 s, sound on)."
         }
-      ]
+      ],
+      "demo": "audio",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "terrain",
@@ -166,7 +171,12 @@
           "GPL-3.0 or later"
         ]
       ],
-      "not_affiliated": "Terrain is an independent project. It is not made, approved or supported by the original module’s maker."
+      "not_affiliated": "Terrain is an independent project. It is not made, approved or supported by the original module’s maker.",
+      "demo": "midi",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "meloddity",
@@ -237,7 +247,13 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Meloddity is an independent project and is not affiliated with or endorsed by the maker of the module that inspired it."
+      "not_affiliated": "Meloddity is an independent project and is not affiliated with or endorsed by the maker of the module that inspired it.",
+      "demo": "midi",
+      "demo_drag_locked": true,
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "oddstep",
@@ -308,7 +324,13 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Oddstep is an independent project and is not made, approved or supported by the makers of the module that inspired it."
+      "not_affiliated": "Oddstep is an independent project and is not made, approved or supported by the makers of the module that inspired it.",
+      "demo": "midi",
+      "demo_drag_locked": true,
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "oddstep-one",
@@ -371,7 +393,13 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Oddstep One is an independent project and is not made, approved or supported by the makers of the module that inspired it."
+      "not_affiliated": "Oddstep One is an independent project and is not made, approved or supported by the makers of the module that inspired it.",
+      "demo": "midi",
+      "demo_drag_locked": true,
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "oddarp",
@@ -434,7 +462,13 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "OddArp is an independent project, not affiliated with the makers of the instruments that inspired it."
+      "not_affiliated": "OddArp is an independent project, not affiliated with the makers of the instruments that inspired it.",
+      "demo": "midi",
+      "demo_drag_locked": true,
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "fmdrum81",
@@ -518,7 +552,12 @@
           "poster": "fmdrum81-demo.jpg",
           "caption": "A pattern on FMDrum81, tweaked live in Ableton Live (52 s, sound on)."
         }
-      ]
+      ],
+      "demo": "audio",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "halo",
@@ -593,7 +632,12 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Halo is an independent project, inspired by an open-source Eurorack resonator module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Halo is an independent project, inspired by an open-source Eurorack resonator module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "alloy",
@@ -668,7 +712,12 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Alloy is an independent project, inspired by an open-source Eurorack modal synthesis module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Alloy is an independent project, inspired by an open-source Eurorack modal synthesis module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "knots",
@@ -743,7 +792,12 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Knots is an independent project, inspired by an open-source Eurorack oscillator module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Knots is an independent project, inspired by an open-source Eurorack oscillator module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "mist",
@@ -818,7 +872,12 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Mist is an independent project, inspired by an open-source Eurorack texture module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Mist is an independent project, inspired by an open-source Eurorack texture module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "droplets",
@@ -893,7 +952,12 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Droplets is an independent project, inspired by an open-source Eurorack granular processor module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Droplets is an independent project, inspired by an open-source Eurorack granular processor module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "ebb",
@@ -970,7 +1034,12 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Ebb is an independent project, based on the open-source code of a Eurorack tidal modulator module. It is not made, approved or supported by the module’s maker."
+      "not_affiliated": "Ebb is an independent project, based on the open-source code of a Eurorack tidal modulator module. It is not made, approved or supported by the module’s maker.",
+      "demo": "midi",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     },
     {
       "slug": "orbs",
@@ -1047,7 +1116,12 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Orbs is an independent project, based on the open-source code of a Eurorack random sampler module. It is not made, approved or supported by the module’s maker."
+      "not_affiliated": "Orbs is an independent project, based on the open-source code of a Eurorack random sampler module. It is not made, approved or supported by the module’s maker.",
+      "demo": "midi",
+      "downloads": {
+        "mac": null,
+        "windows": null
+      }
     }
   ]
 }
