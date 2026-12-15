@@ -1,5 +1,5 @@
 {
-  "_about": "Every plug-in on the site. The two with the latest 'added' show on the home page. category: instruments | effects | midi. licence: own | credited | gpl. checkout: the Polar checkout link for the licence key (null until it exists). downloads: the public zip links {mac, windows} (null until they exist; the plug-in runs in demo mode until a key is entered). demo: audio | midi (what demo mode interrupts). demo_drag_locked: true where Drag MIDI is locked in demo mode.",
+  "_about": "Every plug-in on the site. The two with the latest 'added' show on the home page. category: instruments | effects | midi. licence: own | credited | gpl. checkout: the Polar checkout link for the licence key (null until it exists). downloads: the public zip links {mac, windows}, from the releases of github.com/alittlesound/downloads: https://github.com/alittlesound/downloads/releases/download/<plugin>-v<version>/<Name>-mac.zip (and -windows.zip) (null until they exist; the plug-in runs in demo mode until a key is entered). demo: audio | midi (what demo mode interrupts). demo_drag_locked: true where Drag MIDI is locked in demo mode.",
   "plugins": [
     {
       "slug": "crunchbaby",
