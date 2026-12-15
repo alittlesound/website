@@ -440,7 +440,7 @@ def downloads(p):
     """The free demo download for a plug-in page: Mac and Windows buttons, or a note until the zips are public."""
     d = p.get("downloads") or {}
     if p.get("demo") == "midi":
-        limit = "stops its notes for about 2 seconds every 30 seconds"
+        limit = "pauses its notes for about 2 seconds every 30 seconds"
     else:
         limit = "goes silent for about 2 seconds every 30 seconds"
     if p.get("demo_drag_locked"):
@@ -613,7 +613,7 @@ def support():
   <p>Your licence key arrives by email right after checkout. Lost it? Use the <strong>Your purchases</strong> link at the top of every page and sign in with the email you bought with to see your keys. One key works on 3 computers; you can deactivate a computer there yourself to move the key to a new one.</p>
 
   <h2 id="demo">Demo mode</h2>
-  <p>Every plug-in is a free download from its page here. Until you enter a licence key it runs in demo mode: everything works, including saving with your project, but audio plug-ins go silent for about 2 seconds every 30 seconds, and MIDI plug-ins stop their notes for the same 2 seconds. On OddArp, Oddstep, Oddstep One and Meloddity, Drag MIDI is locked too. Enter your key in the plug-in to unlock it; there is nothing new to download.</p>
+  <p>Every plug-in is a free download from its page here. Until you enter a licence key it runs in demo mode: everything works, including saving with your project, but audio plug-ins fade to silence for about 2 seconds every 30 seconds, and MIDI plug-ins pause the notes they make for the same 2 seconds (MIDI you play on the track still passes through). On OddArp, Oddstep, Oddstep One and Meloddity, Drag MIDI is locked too. Enter your key in the plug-in to unlock it; there is nothing new to download. After it is activated once on a computer, the licence works offline.</p>
 
   <h2 id="manuals">User manuals</h2>
   <p>Every plug-in has a full manual: installing, every control, using it in your DAW, and what to do if something goes wrong. Read it here or download the PDF.</p>
