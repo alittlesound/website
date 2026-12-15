@@ -64,7 +64,6 @@ LOGO = ('<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><cir
         'stroke="#EFE6CF" stroke-width="2.5"/><circle cx="15" cy="15" r="4.5" fill="#F5994F"/></svg>')
 CHEV_DOWN = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
 CHEV_RIGHT = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
-PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#EFE6CF"/></svg>'
 
 
 def header(pg, current):
@@ -221,7 +220,7 @@ def home():
 
 <section class="cream band" id="catalog"><div class="wrap">
   <div class="section-head">
-    <div><h2>All plug-ins</h2><p>From $5 · drum machines $20 · Mac and Windows</p></div>
+    <div><h2>All plug-ins</h2><p>From ${min(x["price"] for x in PLUGINS if x.get("price") is not None)} · drum machines ${max(x["price"] for x in PLUGINS if x["kind"] == "Drum machine")} · Mac and Windows</p></div>
     {chips(pg, "all")}
   </div>
   <div class="grid grid-fill">{cards}</div>
@@ -297,6 +296,21 @@ def product(p):
         manual_link = f'\n      <a href="{murl}">Read the manual</a>'
         manual_nav = f'<a href="{murl}">Manual</a>'
         manual_help = f'<a href="{murl}">User manual</a> · '
+    # Listen: a demo video (screen recording with its audio) when the plug-in has one; no section until then.
+    listen = listen_nav = ""
+    if p.get("demos"):
+        vids = "".join(
+            f'<figure class="demo-video"><video controls preload="none" playsinline '
+            f'poster="{pg.asset("static/video/" + d["poster"])}"><source src="{pg.asset("static/video/" + d["file"])}" '
+            f'type="video/mp4"></video><figcaption>{e(d["caption"])}</figcaption></figure>'
+            for d in p["demos"])
+        listen = f'''<section class="band-tight" id="listen"><div class="wrap">
+  <h2 style="margin-bottom:22px">Listen</h2>
+  {vids}
+</div></section>
+
+'''
+        listen_nav = '<a href="#listen">Listen</a>'
     body = f'''<section class="product-hero"><div class="wrap split">
   <div>
     <p class="eyebrow">{'<span class="new">New</span> · ' if is_new else ''}<a href="{pg.url(cat["path"])}" style="text-decoration:none">{e(cat["name"])}</a> · {e(p["kind"])}</p>
@@ -313,7 +327,7 @@ def product(p):
 
 <nav class="page-nav" aria-label="On this page"><div class="wrap">
   <a href="#based">Based on</a><a href="#better">What’s different</a><a href="#features">Features</a>
-  <a href="#listen">Listen</a><a href="#licence">Open source &amp; licence</a><a href="#buy">Requirements &amp; buy</a>{manual_nav}
+  {listen_nav}<a href="#licence">Open source &amp; licence</a><a href="#buy">Requirements &amp; buy</a>{manual_nav}
 </div></nav>
 
 <section class="cream band" id="based"><div class="wrap split">
@@ -331,15 +345,7 @@ def product(p):
   <div class="feature-list">{features}</div>
 </div></section>
 
-<section class="band-tight" id="listen"><div class="wrap">
-  <h2 style="margin-bottom:22px">Listen</h2>
-  <div class="grid">
-    <div class="panel demo"><span class="play">{PLAY}</span><div><p><strong>[Demo 1]</strong></p><p class="muted">Audio coming soon</p></div></div>
-    <div class="panel demo"><span class="play">{PLAY}</span><div><p><strong>[Demo 2]</strong></p><p class="muted">Audio coming soon</p></div></div>
-  </div>
-</div></section>
-
-<section class="band-tight" id="licence"><div class="wrap">
+{listen}<section class="band-tight" id="licence"><div class="wrap">
   <div class="licence-box">
     <div>
       <p class="eyebrow accent">Open source &amp; licence</p>

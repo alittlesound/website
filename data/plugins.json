@@ -6,9 +6,9 @@
       "name": "CrunchBaby",
       "kind": "Drum machine",
       "category": "instruments",
-      "price": 20,
+      "price": 15,
       "added": "2026-12-05T21:00",
-      "screenshot": null,
+      "screenshot": "crunchbaby.png",
       "checkout": null,
       "tagline": "A four-voice drum machine with gritty filters, a stereo BBD delay and an opto compressor, and a sequencer that drags whole patterns into your DAW.",
       "card": "Four voices, nine drum engines on any voice, a Polivoks-style filter, stereo BBD delay and opto compressor.",
@@ -76,7 +76,14 @@
           "MIT"
         ]
       ],
-      "not_affiliated": "CrunchBaby is not made, approved or supported by Erica Synths. “Pērkons” is their name, used here only to say what inspired it."
+      "not_affiliated": "CrunchBaby is not made, approved or supported by Erica Synths. “Pērkons” is their name, used here only to say what inspired it.",
+      "demos": [
+        {
+          "file": "crunchbaby-demo.mp4",
+          "poster": "crunchbaby-demo.jpg",
+          "caption": "A pattern on CrunchBaby, tweaked live in Ableton Live (52 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "terrain",
@@ -434,9 +441,9 @@
       "name": "FMDrum81",
       "kind": "Drum machine",
       "category": "instruments",
-      "price": 20,
+      "price": 15,
       "added": "2026-11-29T12:00",
-      "screenshot": null,
+      "screenshot": "fmdrum81.png",
       "checkout": null,
       "tagline": "The LXR-02’s six-voice FM drum engine and sequencer, running inside your DAW on one big panel with no menu diving.",
       "card": "The LXR-02 firmware’s six-voice drum engine and sequencer, on one big panel.",
@@ -504,16 +511,23 @@
           "GPL-3.0-only"
         ]
       ],
-      "not_affiliated": "FMDrum81 is not official Erica Synths software and is not made, approved or supported by Erica Synths. “Erica Synths”, “LXR” and “LXR-02” are their trademarks, used only to say truthfully where the engine comes from."
+      "not_affiliated": "FMDrum81 is not official Erica Synths software and is not made, approved or supported by Erica Synths. “Erica Synths”, “LXR” and “LXR-02” are their trademarks, used only to say truthfully where the engine comes from.",
+      "demos": [
+        {
+          "file": "fmdrum81-demo.mp4",
+          "poster": "fmdrum81-demo.jpg",
+          "caption": "A pattern on FMDrum81, tweaked live in Ableton Live (52 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "halo",
       "name": "Halo",
       "kind": "Resonator instrument",
       "category": "instruments",
-      "price": 10,
+      "price": 5,
       "added": "2026-11-30T12:00",
-      "screenshot": null,
+      "screenshot": "halo.png",
       "checkout": null,
       "tagline": "Six resonator models, from struck modal bars to sympathetic strings and chords, played from MIDI with up to four voices.",
       "card": "Six resonator models played from MIDI, up to four voices, eight LFOs.",
@@ -586,9 +600,9 @@
       "name": "Alloy",
       "kind": "Modal synth",
       "category": "instruments",
-      "price": 10,
+      "price": 5,
       "added": "2026-11-30T11:00",
-      "screenshot": null,
+      "screenshot": "alloy.png",
       "checkout": null,
       "tagline": "A modal synthesis voice: bow, blow and strike exciters ringing a resonator, from soft plucks to howling drones.",
       "card": "Bow, blow and strike exciters into a resonator, sixteen LFOs.",
@@ -661,9 +675,9 @@
       "name": "Knots",
       "kind": "Oscillator voice",
       "category": "instruments",
-      "price": 10,
+      "price": 5,
       "added": "2026-11-30T10:00",
-      "screenshot": null,
+      "screenshot": "knots.png",
       "checkout": null,
       "tagline": "48 digital oscillator models on a segment display, up to four notes at once, with an envelope, bit crushing and scales.",
       "card": "48 oscillator models on a segment display, up to four notes, eight LFOs.",
@@ -736,9 +750,9 @@
       "name": "Mist",
       "kind": "Texture effect",
       "category": "effects",
-      "price": 10,
+      "price": 5,
       "added": "2026-11-30T09:00",
-      "screenshot": null,
+      "screenshot": "mist.png",
       "checkout": null,
       "tagline": "Granular, stretch, looping delay and spectral modes with freeze: turn any sound into clouds, drones and shimmering textures.",
       "card": "Granular, stretch, looping delay and spectral modes with freeze, twelve LFOs.",
@@ -811,9 +825,9 @@
       "name": "Droplets",
       "kind": "Granular effect",
       "category": "effects",
-      "price": 10,
+      "price": 5,
       "added": "2026-11-30T08:00",
-      "screenshot": null,
+      "screenshot": "droplets.png",
       "checkout": null,
       "tagline": "Grains or delay taps from a live buffer, with Seed and Freeze and four recording qualities from clean digital to worn cassette.",
       "card": "Grains or delay taps from a live buffer, four tape-to-digital qualities, twelve LFOs.",
@@ -886,7 +900,7 @@
       "name": "Ebb",
       "kind": "MIDI slope generator",
       "category": "midi",
-      "price": null,
+      "price": 5,
       "added": "2026-12-04T12:00",
       "screenshot": "ebb.png",
       "checkout": null,
@@ -963,7 +977,7 @@
       "name": "Orbs",
       "kind": "Random melody generator",
       "category": "midi",
-      "price": null,
+      "price": 5,
       "added": "2026-12-04T11:00",
       "screenshot": "orbs.png",
       "checkout": null,
