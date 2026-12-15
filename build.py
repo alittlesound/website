@@ -443,7 +443,9 @@ def downloads(p):
         limit = "pauses its notes for about 2 seconds every 30 seconds"
     else:
         limit = "goes silent for about 2 seconds every 30 seconds"
-    if p.get("demo_drag_locked"):
+    if p.get("demo_drag_locked") and p.get("demo_export_locked"):
+        limit += ", and Drag MIDI and Export MIDI are locked"
+    elif p.get("demo_drag_locked"):
         limit += ", and Drag MIDI is locked"
     src = " The source code is in the download." if p["licence"] == "gpl" else ""
     links = "".join(f'<a class="btn btn-line" href="{e(d[k])}">Download for {n}</a>'
@@ -613,7 +615,7 @@ def support():
   <p>Your licence key arrives by email right after checkout. Lost it? Use the <strong>Your purchases</strong> link at the top of every page and sign in with the email you bought with to see your keys. One key works on 3 computers; you can deactivate a computer there yourself to move the key to a new one.</p>
 
   <h2 id="demo">Demo mode</h2>
-  <p>Every plug-in is a free download from its page here. Until you enter a licence key it runs in demo mode: everything works, including saving with your project, but audio plug-ins fade to silence for about 2 seconds every 30 seconds, and MIDI plug-ins pause the notes they make for the same 2 seconds (MIDI you play on the track still passes through). Drag MIDI is part of the full version: on CrunchBaby, FMDrum81, OddArp, Oddstep, Oddstep One and Meloddity it unlocks with your key. Enter your key in the plug-in to unlock it; there is nothing new to download. After it is activated once on a computer, the licence works offline.</p>
+  <p>Every plug-in is a free download from its page here. Until you enter a licence key it runs in demo mode: everything works, including saving with your project, but audio plug-ins fade to silence for about 2 seconds every 30 seconds, and MIDI plug-ins pause the notes they make for the same 2 seconds (MIDI you play on the track still passes through). Drag MIDI is part of the full version: on CrunchBaby, FMDrum81, OddArp, Oddstep, Oddstep One and Meloddity it unlocks with your key, and so does Export MIDI on CrunchBaby and FMDrum81. Enter your key in the plug-in to unlock it; there is nothing new to download. After it is activated once on a computer, the licence works offline.</p>
 
   <h2 id="manuals">User manuals</h2>
   <p>Every plug-in has a full manual: installing, every control, using it in your DAW, and what to do if something goes wrong. Read it here or download the PDF.</p>
