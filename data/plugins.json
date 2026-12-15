@@ -85,6 +85,7 @@
         }
       ],
       "demo": "audio",
+      "demo_drag_locked": true,
       "downloads": {
         "mac": null,
         "windows": null
@@ -554,6 +555,7 @@
         }
       ],
       "demo": "audio",
+      "demo_drag_locked": true,
       "downloads": {
         "mac": null,
         "windows": null
