@@ -4,10 +4,12 @@
     python3 build.py              the site as published (pretty URLs: /plugins/halo/)
     python3 build.py --preview    links point at index.html files, for viewing without a web server
 
-Standard library only. Plug-ins live in data/plugins.json; site-wide settings in data/site.json.
+Plug-ins live in data/plugins.json; site-wide settings in data/site.json. The pages need only the standard
+library; the manual pages (manuals/*.md) also need Python-Markdown: pip install -r requirements.txt.
 """
 import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -49,7 +51,8 @@ class Page:
 
 
 def price(p):
-    return f"${p['price']}"
+    """'$10', or 'Coming soon' while the plug-in has no price yet (price: null)."""
+    return f"${p['price']}" if p.get("price") is not None else "Coming soon"
 
 
 def mailto(subject=""):
@@ -178,7 +181,9 @@ def buy_label(p, short=False):
     """'Buy — $10' once the plug-in has a checkout link; 'Coming soon' before launch."""
     if p.get("checkout"):
         return ("Buy now" if short else f"Buy — {price(p)}")
-    return "Coming soon" if short else f"Coming soon — {price(p)}"
+    if short or p.get("price") is None:
+        return "Coming soon"
+    return f"Coming soon — {price(p)}"
 
 
 def write(path, text):
@@ -199,7 +204,7 @@ def home():
     <h2>{e(p["name"])}</h2>
     <p>{e(p["tagline"])}</p>
     <div class="btn-row" style="margin-top:12px">
-      <a class="btn btn-cream" href="{pg.url("plugins/" + p["slug"])}">{"Buy — " + price(p) if p.get("checkout") else "Coming soon — " + price(p)}</a>
+      <a class="btn btn-cream" href="{pg.url("plugins/" + p["slug"])}">{buy_label(p)}</a>
       <a href="{pg.url("plugins/" + p["slug"])}">Read more</a>
     </div>
   </div>
@@ -286,6 +291,12 @@ def product(p):
                       for w, d, c, l in p["credits"])
     is_new = p in NEWEST[:2]
     note = "Download and licence key by email · Tax handled by Polar" if p.get("checkout") else "Available soon · Download and licence key by email"
+    manual_link = manual_nav = manual_help = ""
+    if has_manual(p):
+        murl = pg.url(manual_path(p))
+        manual_link = f'\n      <a href="{murl}">Read the manual</a>'
+        manual_nav = f'<a href="{murl}">Manual</a>'
+        manual_help = f'<a href="{murl}">User manual</a> · '
     body = f'''<section class="product-hero"><div class="wrap split">
   <div>
     <p class="eyebrow">{'<span class="new">New</span> · ' if is_new else ''}<a href="{pg.url(cat["path"])}" style="text-decoration:none">{e(cat["name"])}</a> · {e(p["kind"])}</p>
@@ -293,7 +304,7 @@ def product(p):
     <p class="lead">{e(p["tagline"])}</p>
     <div class="btn-row" style="margin-top:32px">
       <a class="btn btn-cream" href="{buy_href(p)}">{buy_label(p)}</a>
-      <a href="#features">See what it does</a>
+      <a href="#features">See what it does</a>{manual_link}
     </div>
     <p class="buy-note">Mac and Windows · {note}</p>
   </div>
@@ -302,7 +313,7 @@ def product(p):
 
 <nav class="page-nav" aria-label="On this page"><div class="wrap">
   <a href="#based">Based on</a><a href="#better">What’s different</a><a href="#features">Features</a>
-  <a href="#listen">Listen</a><a href="#licence">Open source &amp; licence</a><a href="#buy">Requirements &amp; buy</a>
+  <a href="#listen">Listen</a><a href="#licence">Open source &amp; licence</a><a href="#buy">Requirements &amp; buy</a>{manual_nav}
 </div></nav>
 
 <section class="cream band" id="based"><div class="wrap split">
@@ -354,17 +365,86 @@ def product(p):
       <dt>Mac</dt><dd>macOS 11 or later, Apple Silicon and Intel, signed and notarized</dd>
       <dt>Windows</dt><dd>Windows 10 or 11, 64-bit (VST3 and CLAP)</dd>
       <dt>Tested in</dt><dd>Logic Pro, Ableton Live</dd>
-      <dt>Help</dt><dd><a href="{pg.url("support")}">Install guide and FAQ</a></dd>
+      <dt>Help</dt><dd>{manual_help}<a href="{pg.url("support")}">Install guide and FAQ</a></dd>
     </dl>
   </div>
   <div class="buy-box" style="flex:1 1 320px">
     <p style="margin:0">{e(p["name"])}</p>
-    <p class="price">{price(p)}</p>
+    <p class="price{" price-soon" if p.get("price") is None else ""}">{price(p)}</p>
     <a class="btn btn-orange" href="{buy_href(p)}">{buy_label(p, short=True)}</a>
     <p>Download link and licence key arrive by email{" with the source code" if p["licence"] == "gpl" else ""}. Sales tax or VAT is added at checkout.</p>
   </div>
 </div></section>'''
     write(pg.path, layout(pg, p["name"], f'{p["name"]}: {p["tagline"]}', "products", body))
+
+
+# ---------------------------------------------------------------------------------------------- manuals
+# Each plug-in's user manual is manuals/<slug>.md (the same text as the PDF in static/manuals/), shown at
+# /plugins/<slug>/manual/. The plug-ins link to these addresses, so keep them.
+MANUALS = ROOT / "manuals"
+
+
+def manual_path(p):
+    return f"plugins/{p['slug']}/manual"
+
+
+def has_manual(p):
+    return (MANUALS / f"{p['slug']}.md").exists()
+
+
+def manual_pdf(p):
+    """static/manuals/<Name>-manual.pdf for this plug-in, if there is one (Oddstep One's is OddstepOne-manual.pdf)."""
+    key = p["slug"].replace("-", "")
+    for f in sorted((ROOT / "static/manuals").glob("*-manual.pdf")):
+        if f.name[:-len("-manual.pdf")].lower() == key:
+            return f"static/manuals/{f.name}"
+    return None
+
+
+def slugify(text, sep="-"):
+    """Heading ids, the same as the PDFs' (so links such as #kits work in both)."""
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text).lower()
+    text = re.sub(r"[^\w\s-]", "", text)
+    return re.sub(r"\s+", "-", text).strip("-")
+
+
+def manual(p):
+    import markdown                     # only the manual pages need it: pip install -r requirements.txt
+    pg = Page(manual_path(p))
+    src = (MANUALS / f"{p['slug']}.md").read_text(encoding="utf-8")
+    # The first lines are the PDF's cover: "# Name 1.2.1" and "*User manual · ...*". The page header shows them.
+    title_m = re.search(r"^# (.+)$", src, re.M)
+    version = re.search(r"(\d+\.\d+\.\d+)\s*$", title_m.group(1)) if title_m else None
+    src = src.replace(title_m.group(0), "", 1) if title_m else src
+    sub_m = re.search(r"^\*User manual[^*\n]*\*\s*$", src, re.M)
+    src = src.replace(sub_m.group(0), "", 1) if sub_m else src
+    # Pictures: images/<Name>.png in the manuals folder → the site's copy, static/img/manuals/<slug>.png.
+    src = re.sub(r"\]\(images/[^)]+\)", "](" + pg.asset(f"static/img/manuals/{p['slug']}.png") + ")", src)
+    content = markdown.markdown(src, extensions=["tables", "fenced_code", "sane_lists", "attr_list", "toc"],
+                                extension_configs={"toc": {"slugify": slugify}})
+    content = content.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    content = re.sub(r'<p><img ([^>]*)></p>', r'<figure class="manual-shot"><img \1></figure>', content, count=1)
+    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', content)
+    toc = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in heads)
+    pdf = manual_pdf(p)
+    pdf_btn = (f'<a class="btn btn-cream" href="{pg.asset(pdf)}" download>Download the PDF</a>' if pdf else "")
+    ver = f" · Version {version.group(1)}" if version else ""
+    body = f'''<section class="band-tight manual-head"><div class="wrap">
+  <p class="eyebrow"><a href="{pg.url("plugins/" + p["slug"])}" style="text-decoration:none">{e(p["name"])}</a> · User manual{e(ver)}</p>
+  <h1>{e(p["name"])} manual</h1>
+  <p class="lead">{e(p["tagline"])}</p>
+  <div class="btn-row" style="margin-top:28px">
+    {pdf_btn}
+    <a class="btn btn-line" href="{pg.url("plugins/" + p["slug"])}">About {e(p["name"])}</a>
+    <a href="{pg.url("support")}">Install help and support</a>
+  </div>
+</div></section>
+<section class="manual-body"><div class="wrap manual">
+  <nav class="manual-toc" aria-label="Contents"><p class="eyebrow">Contents</p><ol>{toc}</ol></nav>
+  <article class="doc manual-text">{content}</article>
+</div></section>'''
+    write(pg.path, layout(pg, f'{p["name"]} manual', f'The {p["name"]} user manual: installing, the controls, using it in your DAW, and troubleshooting.', "products", body))
 
 
 def editors():
@@ -422,6 +502,8 @@ def open_source():
 
 def support():
     pg = Page("support")
+    manuals = "".join(f'<li><a href="{pg.url(manual_path(p))}">{e(p["name"])}</a> <span class="muted">{e(p["kind"])}</span></li>'
+                      for p in sorted(PLUGINS, key=lambda p: p["name"].lower()) if has_manual(p))
     body = f'''<section class="band"><div class="wrap doc">
   <p class="eyebrow">Support</p>
   <h1 style="margin-bottom:20px">Install guides and help</h1>
@@ -452,6 +534,10 @@ def support():
 
   <h2 id="purchases">Your purchases</h2>
   <p>Your download link and licence key arrive by email right after checkout. Lost them? Use the <strong>Your purchases</strong> link at the top of every page, sign in with the email you bought with, and download again any time.</p>
+
+  <h2 id="manuals">User manuals</h2>
+  <p>Every plug-in has a full manual: installing, every control, using it in your DAW, and what to do if something goes wrong. Read it here or download the PDF.</p>
+  <ul class="manual-list">{manuals}</ul>
 
   <h2>Questions</h2>
   <div class="faq">
@@ -527,6 +613,8 @@ def main():
         catalog(c["id"])
     for p in PLUGINS:
         product(p)
+        if has_manual(p):
+            manual(p)
     editors()
     open_source()
     support()

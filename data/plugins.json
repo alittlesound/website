@@ -880,6 +880,160 @@
         ]
       ],
       "not_affiliated": "Droplets is an independent project, inspired by an open-source Eurorack granular processor module. It is not made, approved or supported by the module’s makers."
+    },
+    {
+      "slug": "ebb",
+      "name": "Ebb",
+      "kind": "MIDI slope generator",
+      "category": "midi",
+      "price": null,
+      "added": "2026-12-04T12:00",
+      "screenshot": "ebb.png",
+      "checkout": null,
+      "tagline": "Envelopes and LFOs for MIDI, locked to your song or fired by notes, sent from four outputs as controllers, pitch bend, aftertouch or notes.",
+      "card": "Envelopes and LFOs from four outputs as CC, pitch bend, aftertouch or notes. Eight LFOs.",
+      "formats": "VST3, Audio Unit MIDI FX, CLAP",
+      "based_on": [
+        "Ebb’s slope engine is the open-source code of a Eurorack tidal modulator module by Émilie Gillet, used as it is and checked sample for sample against the original.",
+        "Everything around the engine (the DAW clock, note triggers, MIDI outputs, LFOs and panel) is new."
+      ],
+      "different": [
+        [
+          "Locked to your song",
+          "Follows the DAW’s clock at 1/4 to 1/32, dotted or triplet, or takes its clock from notes, or runs free."
+        ],
+        [
+          "MIDI out, four ways",
+          "Each output sends a controller, pitch bend, aftertouch or a note, over a range you set."
+        ],
+        [
+          "Fired by notes",
+          "Notes on a channel you pick start the slopes; a held note holds an AR slope at the top."
+        ],
+        [
+          "Eight LFOs",
+          "On the five knobs and on each output’s note, with a dot showing where each knob is pushed right now."
+        ]
+      ],
+      "features": [
+        [
+          "Five knobs",
+          "Frequency, Shape, Slope, Smoothness and Shift, as on the module."
+        ],
+        [
+          "Three ramps",
+          "AD (attack, decay), LOOP (cycles like an LFO) and AR (attack, hold, release)."
+        ],
+        [
+          "Four output modes",
+          "Gates, Amplitude, Phase and Frequency decide what the four outputs carry."
+        ],
+        [
+          "Notes in a scale",
+          "One of 23 scales for the note outputs, with a dice that rolls new notes."
+        ],
+        [
+          "Live display",
+          "The last two seconds of every output, drawn as it plays."
+        ],
+        [
+          "Passes MIDI through",
+          "Every note you play still reaches the instrument."
+        ]
+      ],
+      "licence": "credited",
+      "credits": [
+        [
+          "Slope engine",
+          "from her open-source Eurorack code",
+          "© 2017 Émilie Gillet",
+          "MIT"
+        ],
+        [
+          "Ebb",
+          "the DAW clock, note triggers, LFOs, MIDI outputs, panel and plug-in",
+          "© 2026 alittlesound studios",
+          "alittlesound studios licence"
+        ]
+      ],
+      "not_affiliated": "Ebb is an independent project, based on the open-source code of a Eurorack tidal modulator module. It is not made, approved or supported by the module’s maker."
+    },
+    {
+      "slug": "orbs",
+      "name": "Orbs",
+      "kind": "Random melody generator",
+      "category": "midi",
+      "price": null,
+      "added": "2026-12-04T11:00",
+      "screenshot": "orbs.png",
+      "checkout": null,
+      "tagline": "Three voices of random rhythms and random pitches, in time with your song, with déjà vu loops that repeat, shuffle or slowly change.",
+      "card": "Three voices of random gates and pitches, déjà vu loops, 23 scales and eight LFOs.",
+      "formats": "VST3, Audio Unit MIDI FX, CLAP",
+      "based_on": [
+        "Orbs’ engine is the open-source code of a Eurorack random sampler module by Émilie Gillet, used as it is (with two small safety fixes) and checked sample for sample against the original.",
+        "Everything around the engine (the DAW clock, the three MIDI voices, Y, the LFOs and the panel) is new."
+      ],
+      "different": [
+        [
+          "Three MIDI voices",
+          "Each picks its gate and its pitch, its channel, and how often it plays: notes, or a controller on its gate or all the time."
+        ],
+        [
+          "Locked to your song",
+          "Clocked by the DAW at 1/4 to 1/32, dotted or triplet, or by its own free clock."
+        ],
+        [
+          "23 scales",
+          "The module’s six plus the church modes, minors, blues, whole tone, Hirajoshi and more, from any root."
+        ],
+        [
+          "Eight LFOs",
+          "On the T and X knobs and on déjà vu, as patch cables would on the module."
+        ]
+      ],
+      "features": [
+        [
+          "Random rhythm",
+          "Seven models, from coin tosses and clusters to drums and Markov chains, with rate, bias and jitter."
+        ],
+        [
+          "Random pitch",
+          "Spread, Bias and Steps shape the odds, from smooth glides to the main notes of the scale."
+        ],
+        [
+          "Déjà vu",
+          "Turn randomness into loops of 1 to 16 steps, for the rhythm and the pitches separately, with a lock."
+        ],
+        [
+          "Y",
+          "A slower random voltage, sent as a controller, pitch bend or aftertouch."
+        ],
+        [
+          "Note range and velocity",
+          "Keep notes in a range, with a chance of random velocity."
+        ],
+        [
+          "Passes MIDI through",
+          "MIDI played on the track still reaches the instrument."
+        ]
+      ],
+      "licence": "credited",
+      "credits": [
+        [
+          "Random engine",
+          "from her open-source Eurorack code",
+          "© 2015 Émilie Gillet",
+          "MIT"
+        ],
+        [
+          "Orbs",
+          "the DAW clock, voices, Y, LFOs, panel and plug-in",
+          "© 2026 alittlesound studios",
+          "alittlesound studios licence"
+        ]
+      ],
+      "not_affiliated": "Orbs is an independent project, based on the open-source code of a Eurorack random sampler module. It is not made, approved or supported by the module’s maker."
     }
   ]
 }

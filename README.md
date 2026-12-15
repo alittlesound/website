@@ -8,5 +8,9 @@ The website for alittlesound studios. Pushing to `main` builds and publishes it 
   Put its screenshot in `static/img/plugins/` and name the file in `screenshot`.
 - **Site-wide details** (email, About story, socials, the Polar customer portal link): `data/site.json`.
 - **Look:** `static/css/site.css`. **Pages:** `build.py`.
-- **Build locally:** `python3 build.py` (or `--preview` for links that work when opening the files directly),
+- **User manuals:** `manuals/<slug>.md` becomes `/plugins/<slug>/manual/`; its screenshot is
+  `static/img/manuals/<slug>.png` and its PDF `static/manuals/<Name>-manual.pdf`. The plug-ins link to these addresses.
+  The text comes from the manuals in the plug-ins' repository (`docs/manuals`), where the PDFs are built.
+- **Build locally:** `pip install -r requirements.txt` once (Python-Markdown, for the manual pages), then
+  `python3 build.py` (or `--preview` for links that work when opening the files directly),
   then open `_site/index.html`.
