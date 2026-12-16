@@ -166,7 +166,14 @@
           "GPL-3.0 or later"
         ]
       ],
-      "not_affiliated": "Terrain is an independent project. It is not made, approved or supported by the original module’s maker."
+      "not_affiliated": "Terrain is an independent project. It is not made, approved or supported by the original module’s maker.",
+      "demos": [
+        {
+          "file": "terrain-demo.mp4",
+          "poster": "terrain-demo.jpg",
+          "caption": "Terrain playing FMDrum81 in Ableton Live: map, fills, chaos and Euclidean mode (51 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "meloddity",
@@ -237,7 +244,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Meloddity is an independent project and is not affiliated with or endorsed by the maker of the module that inspired it."
+      "not_affiliated": "Meloddity is an independent project and is not affiliated with or endorsed by the maker of the module that inspired it.",
+      "demos": [
+        {
+          "file": "meloddity-demo.mp4",
+          "poster": "meloddity-demo.jpg",
+          "caption": "Meloddity playing Halo in Ableton Live: faders, rhythm, harmony and dice (60 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "oddstep",
@@ -308,7 +322,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Oddstep is an independent project and is not made, approved or supported by the makers of the module that inspired it."
+      "not_affiliated": "Oddstep is an independent project and is not made, approved or supported by the makers of the module that inspired it.",
+      "demos": [
+        {
+          "file": "oddstep-demo.mp4",
+          "poster": "oddstep-demo.jpg",
+          "caption": "Oddstep driving a GForce DMX beat in Ableton Live: chance, ratchets, track lengths and dice (58 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "oddstep-one",
@@ -371,7 +392,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Oddstep One is an independent project and is not made, approved or supported by the makers of the module that inspired it."
+      "not_affiliated": "Oddstep One is an independent project and is not made, approved or supported by the makers of the module that inspired it.",
+      "demos": [
+        {
+          "file": "oddstep-one-demo.mp4",
+          "poster": "oddstep-one-demo.jpg",
+          "caption": "A bassline from Oddstep One, played on Halo in Ableton Live (60 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "oddarp",
@@ -434,7 +462,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "OddArp is an independent project, not affiliated with the makers of the instruments that inspired it."
+      "not_affiliated": "OddArp is an independent project, not affiliated with the makers of the instruments that inspired it.",
+      "demos": [
+        {
+          "file": "oddarp-demo.mp4",
+          "poster": "oddarp-demo.jpg",
+          "caption": "OddArp playing Halo in Ableton Live: chance, ratchets, lanes and dice (61 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "fmdrum81",
@@ -593,7 +628,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Halo is an independent project, inspired by an open-source Eurorack resonator module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Halo is an independent project, inspired by an open-source Eurorack resonator module. It is not made, approved or supported by the module’s makers.",
+      "demos": [
+        {
+          "file": "halo-demo.mp4",
+          "poster": "halo-demo.jpg",
+          "caption": "Halo played by Meloddity in Ableton Live: damping, six models and four voices (58 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "alloy",
@@ -668,7 +710,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Alloy is an independent project, inspired by an open-source Eurorack modal synthesis module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Alloy is an independent project, inspired by an open-source Eurorack modal synthesis module. It is not made, approved or supported by the module’s makers.",
+      "demos": [
+        {
+          "file": "alloy-demo.mp4",
+          "poster": "alloy-demo.jpg",
+          "caption": "Alloy played by Oddstep One in Ableton Live: bow, blow, resonators and space (60 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "knots",
@@ -743,7 +792,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Knots is an independent project, inspired by an open-source Eurorack oscillator module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Knots is an independent project, inspired by an open-source Eurorack oscillator module. It is not made, approved or supported by the module’s makers.",
+      "demos": [
+        {
+          "file": "knots-demo.mp4",
+          "poster": "knots-demo.jpg",
+          "caption": "Knots played by Oddstep One in Ableton Live: browsing models, shaping and crushing (55 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "mist",
@@ -818,7 +874,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Mist is an independent project, inspired by an open-source Eurorack texture module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Mist is an independent project, inspired by an open-source Eurorack texture module. It is not made, approved or supported by the module’s makers.",
+      "demos": [
+        {
+          "file": "mist-demo.mp4",
+          "poster": "mist-demo.jpg",
+          "caption": "Mist on a Halo melody in Ableton Live: four modes, freeze and trig (56 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "droplets",
@@ -893,7 +956,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Droplets is an independent project, inspired by an open-source Eurorack granular processor module. It is not made, approved or supported by the module’s makers."
+      "not_affiliated": "Droplets is an independent project, inspired by an open-source Eurorack granular processor module. It is not made, approved or supported by the module’s makers.",
+      "demos": [
+        {
+          "file": "droplets-demo.mp4",
+          "poster": "droplets-demo.jpg",
+          "caption": "Droplets on a Halo melody in Ableton Live: grains, freeze and buffer qualities (58 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "ebb",
@@ -970,7 +1040,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Ebb is an independent project, based on the open-source code of a Eurorack tidal modulator module. It is not made, approved or supported by the module’s maker."
+      "not_affiliated": "Ebb is an independent project, based on the open-source code of a Eurorack tidal modulator module. It is not made, approved or supported by the module’s maker.",
+      "demos": [
+        {
+          "file": "ebb-demo.mp4",
+          "poster": "ebb-demo.jpg",
+          "caption": "Ebb sending notes to Knots in Ableton Live: outputs, ramp modes, shape and slope (52 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "orbs",
@@ -1047,7 +1124,14 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "Orbs is an independent project, based on the open-source code of a Eurorack random sampler module. It is not made, approved or supported by the module’s maker."
+      "not_affiliated": "Orbs is an independent project, based on the open-source code of a Eurorack random sampler module. It is not made, approved or supported by the module’s maker.",
+      "demos": [
+        {
+          "file": "orbs-demo.mp4",
+          "poster": "orbs-demo.jpg",
+          "caption": "Orbs playing Halo in Ableton Live: timing, spread, quantizer and déjà vu (54 s, sound on)."
+        }
+      ]
     }
   ]
 }
