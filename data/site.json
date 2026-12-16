@@ -6,7 +6,7 @@
   "location": "New York, USA",
   "year": 2026,
   "customer_portal": "https://polar.sh/alittlesound-studios/portal",
-  "source_repo": null,
+  "source_repo": "https://github.com/alittlesound/fmdrum81-terrain-source",
   "story": [
     "[A few lines in your own words: who you are, the music you make, and why you started building plug-ins.]",
     "[What you hope people do with them.]"

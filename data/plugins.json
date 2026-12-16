@@ -1,5 +1,5 @@
 {
-  "_about": "Every plug-in on the site. The two with the latest 'added' show on the home page. category: instruments | effects | midi. licence: own | credited | gpl. checkout: the Polar checkout link (null until it exists).",
+  "_about": "Every plug-in on the site. The two with the latest 'added' show on the home page. category: instruments | effects | midi. licence: own | credited | gpl. checkout: the Polar checkout link for the licence key (null until it exists). downloads: the public zip links {version, mac, windows, mac_mb, windows_mb}, from the releases of github.com/alittlesound/downloads: https://github.com/alittlesound/downloads/releases/download/<plugin>-v<version>/<Name>-mac.zip (and -windows.zip) (null until they exist; the plug-in runs in demo mode until a key is entered). demo: audio | midi (what demo mode interrupts). demo_drag_locked / demo_export_locked: true where Drag MIDI / Export MIDI is locked in demo mode.",
   "plugins": [
     {
       "slug": "crunchbaby",
@@ -83,7 +83,17 @@
           "poster": "crunchbaby-demo.jpg",
           "caption": "A pattern on CrunchBaby, tweaked live in Ableton Live (52 s, sound on)."
         }
-      ]
+      ],
+      "demo": "audio",
+      "demo_drag_locked": true,
+      "demo_export_locked": true,
+      "downloads": {
+        "version": "1.2.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/crunchbaby-v1.2.1/CrunchBaby-mac.zip",
+        "mac_mb": 5.8,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/crunchbaby-v1.2.1/CrunchBaby-windows.zip",
+        "windows_mb": 2.5
+      }
     },
     {
       "slug": "terrain",
@@ -167,6 +177,14 @@
         ]
       ],
       "not_affiliated": "Terrain is an independent project. It is not made, approved or supported by the original module’s maker.",
+      "demo": "midi",
+      "downloads": {
+        "version": "1.1.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/terrain-v1.1.1/Terrain-mac.zip",
+        "mac_mb": 4.0,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/terrain-v1.1.1/Terrain-windows.zip",
+        "windows_mb": 1.5
+      },
       "demos": [
         {
           "file": "terrain-demo.mp4",
@@ -245,6 +263,15 @@
         ]
       ],
       "not_affiliated": "Meloddity is an independent project and is not affiliated with or endorsed by the maker of the module that inspired it.",
+      "demo": "midi",
+      "demo_drag_locked": true,
+      "downloads": {
+        "version": "1.1.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/meloddity-v1.1.1/Meloddity-mac.zip",
+        "mac_mb": 4.1,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/meloddity-v1.1.1/Meloddity-windows.zip",
+        "windows_mb": 1.5
+      },
       "demos": [
         {
           "file": "meloddity-demo.mp4",
@@ -323,6 +350,15 @@
         ]
       ],
       "not_affiliated": "Oddstep is an independent project and is not made, approved or supported by the makers of the module that inspired it.",
+      "demo": "midi",
+      "demo_drag_locked": true,
+      "downloads": {
+        "version": "1.1.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/oddstep-v1.1.1/Oddstep-mac.zip",
+        "mac_mb": 4.3,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/oddstep-v1.1.1/Oddstep-windows.zip",
+        "windows_mb": 1.5
+      },
       "demos": [
         {
           "file": "oddstep-demo.mp4",
@@ -393,6 +429,15 @@
         ]
       ],
       "not_affiliated": "Oddstep One is an independent project and is not made, approved or supported by the makers of the module that inspired it.",
+      "demo": "midi",
+      "demo_drag_locked": true,
+      "downloads": {
+        "version": "1.1.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/oddstepone-v1.1.1/OddstepOne-mac.zip",
+        "mac_mb": 4.3,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/oddstepone-v1.1.1/OddstepOne-windows.zip",
+        "windows_mb": 1.5
+      },
       "demos": [
         {
           "file": "oddstep-one-demo.mp4",
@@ -463,6 +508,15 @@
         ]
       ],
       "not_affiliated": "OddArp is an independent project, not affiliated with the makers of the instruments that inspired it.",
+      "demo": "midi",
+      "demo_drag_locked": true,
+      "downloads": {
+        "version": "1.1.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/oddarp-v1.1.1/OddArp-mac.zip",
+        "mac_mb": 4.2,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/oddarp-v1.1.1/OddArp-windows.zip",
+        "windows_mb": 1.5
+      },
       "demos": [
         {
           "file": "oddarp-demo.mp4",
@@ -553,7 +607,17 @@
           "poster": "fmdrum81-demo.jpg",
           "caption": "A pattern on FMDrum81, tweaked live in Ableton Live (52 s, sound on)."
         }
-      ]
+      ],
+      "demo": "audio",
+      "demo_drag_locked": true,
+      "demo_export_locked": true,
+      "downloads": {
+        "version": "1.4.2",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/fmdrum81-v1.4.2/FMDrum81-mac.zip",
+        "mac_mb": 20.3,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/fmdrum81-v1.4.2/FMDrum81-windows.zip",
+        "windows_mb": 5.3
+      }
     },
     {
       "slug": "halo",
@@ -629,6 +693,14 @@
         ]
       ],
       "not_affiliated": "Halo is an independent project, inspired by an open-source Eurorack resonator module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "version": "1.2.2",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/halo-v1.2.2/Halo-mac.zip",
+        "mac_mb": 4.2,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/halo-v1.2.2/Halo-windows.zip",
+        "windows_mb": 1.5
+      },
       "demos": [
         {
           "file": "halo-demo.mp4",
@@ -711,6 +783,14 @@
         ]
       ],
       "not_affiliated": "Alloy is an independent project, inspired by an open-source Eurorack modal synthesis module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "version": "1.2.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/alloy-v1.2.1/Alloy-mac.zip",
+        "mac_mb": 6.1,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/alloy-v1.2.1/Alloy-windows.zip",
+        "windows_mb": 2.2
+      },
       "demos": [
         {
           "file": "alloy-demo.mp4",
@@ -793,6 +873,14 @@
         ]
       ],
       "not_affiliated": "Knots is an independent project, inspired by an open-source Eurorack oscillator module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "version": "1.2.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/knots-v1.2.1/Knots-mac.zip",
+        "mac_mb": 4.7,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/knots-v1.2.1/Knots-windows.zip",
+        "windows_mb": 1.7
+      },
       "demos": [
         {
           "file": "knots-demo.mp4",
@@ -875,6 +963,14 @@
         ]
       ],
       "not_affiliated": "Mist is an independent project, inspired by an open-source Eurorack texture module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "version": "1.1.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/mist-v1.1.1/Mist-mac.zip",
+        "mac_mb": 4.4,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/mist-v1.1.1/Mist-windows.zip",
+        "windows_mb": 1.6
+      },
       "demos": [
         {
           "file": "mist-demo.mp4",
@@ -957,6 +1053,14 @@
         ]
       ],
       "not_affiliated": "Droplets is an independent project, inspired by an open-source Eurorack granular processor module. It is not made, approved or supported by the module’s makers.",
+      "demo": "audio",
+      "downloads": {
+        "version": "1.1.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/droplets-v1.1.1/Droplets-mac.zip",
+        "mac_mb": 4.9,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/droplets-v1.1.1/Droplets-windows.zip",
+        "windows_mb": 1.8
+      },
       "demos": [
         {
           "file": "droplets-demo.mp4",
@@ -1041,6 +1145,14 @@
         ]
       ],
       "not_affiliated": "Ebb is an independent project, based on the open-source code of a Eurorack tidal modulator module. It is not made, approved or supported by the module’s maker.",
+      "demo": "midi",
+      "downloads": {
+        "version": "1.1.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/ebb-v1.1.1/Ebb-mac.zip",
+        "mac_mb": 4.6,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/ebb-v1.1.1/Ebb-windows.zip",
+        "windows_mb": 1.6
+      },
       "demos": [
         {
           "file": "ebb-demo.mp4",
@@ -1125,6 +1237,14 @@
         ]
       ],
       "not_affiliated": "Orbs is an independent project, based on the open-source code of a Eurorack random sampler module. It is not made, approved or supported by the module’s maker.",
+      "demo": "midi",
+      "downloads": {
+        "version": "1.3.1",
+        "mac": "https://github.com/alittlesound/downloads/releases/download/orbs-v1.3.1/Orbs-mac.zip",
+        "mac_mb": 4.7,
+        "windows": "https://github.com/alittlesound/downloads/releases/download/orbs-v1.3.1/Orbs-windows.zip",
+        "windows_mb": 1.7
+      },
       "demos": [
         {
           "file": "orbs-demo.mp4",

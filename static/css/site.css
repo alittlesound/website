@@ -261,3 +261,11 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--green-deep)
 .bundle-items strong { display: block; }
 .bundle-items small { display: block; font-size: 13px; color: var(--ink-muted); }
 @media (max-width: 640px) { .bundle-buy { text-align: left; } }
+
+/* Free demo download in the buy box */
+.demo-dl { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--green-line); }
+.demo-dl .dl-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.demo-dl .dl-soon { margin: 0 0 .25rem; }
+.demo-dl p { font-size: .9em; }
+.demo-dl .btn small { opacity: .75; margin-left: .35em; font-size: .8em; }
+.demo-dl .dl-version { flex-basis: 100%; margin: .25rem 0 0; font-size: .85em; opacity: .8; }
