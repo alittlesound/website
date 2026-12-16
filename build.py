@@ -447,9 +447,12 @@ def downloads(p):
         limit += ", and Drag MIDI and Export MIDI are locked"
     elif p.get("demo_drag_locked"):
         limit += ", and Drag MIDI is locked"
-    src = " The source code is in the download." if p["licence"] == "gpl" else ""
-    links = "".join(f'<a class="btn btn-line" href="{e(d[k])}">Download for {n}</a>'
+    src = (f' Its source code is <a href="{e(SITE["source_repo"])}">on GitHub</a>.'
+           if p["licence"] == "gpl" and SITE.get("source_repo") else "")
+    links = "".join(f'<a class="btn btn-line" href="{e(d[k])}">Download for {n} <small>{d.get(k + "_mb", "")} MB</small></a>'
                     for k, n in (("mac", "Mac"), ("windows", "Windows")) if d.get(k))
+    if links and d.get("version"):
+        links += f'<p class="dl-version">Version {e(d["version"])} · free demo</p>'
     head = (f'<div class="dl-buttons">{links}</div>' if links
             else '<p class="dl-soon"><strong>Free demo download coming soon.</strong></p>')
     return f'''<div class="demo-dl">
