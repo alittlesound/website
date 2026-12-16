@@ -184,7 +184,14 @@
         "mac_mb": 4.0,
         "windows": "https://github.com/alittlesound/downloads/releases/download/terrain-v1.1.1/Terrain-windows.zip",
         "windows_mb": 1.5
-      }
+      },
+      "demos": [
+        {
+          "file": "terrain-demo.mp4",
+          "poster": "terrain-demo.jpg",
+          "caption": "Terrain playing FMDrum81 in Ableton Live: map, fills, chaos and Euclidean mode (51 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "meloddity",
@@ -264,7 +271,14 @@
         "mac_mb": 4.1,
         "windows": "https://github.com/alittlesound/downloads/releases/download/meloddity-v1.1.1/Meloddity-windows.zip",
         "windows_mb": 1.5
-      }
+      },
+      "demos": [
+        {
+          "file": "meloddity-demo.mp4",
+          "poster": "meloddity-demo.jpg",
+          "caption": "Meloddity playing Halo in Ableton Live: faders, rhythm, harmony and dice (60 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "oddstep",
@@ -344,7 +358,14 @@
         "mac_mb": 4.3,
         "windows": "https://github.com/alittlesound/downloads/releases/download/oddstep-v1.1.1/Oddstep-windows.zip",
         "windows_mb": 1.5
-      }
+      },
+      "demos": [
+        {
+          "file": "oddstep-demo.mp4",
+          "poster": "oddstep-demo.jpg",
+          "caption": "Oddstep driving a GForce DMX beat in Ableton Live: chance, ratchets, track lengths and dice (58 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "oddstep-one",
@@ -416,7 +437,14 @@
         "mac_mb": 4.3,
         "windows": "https://github.com/alittlesound/downloads/releases/download/oddstepone-v1.1.1/OddstepOne-windows.zip",
         "windows_mb": 1.5
-      }
+      },
+      "demos": [
+        {
+          "file": "oddstep-one-demo.mp4",
+          "poster": "oddstep-one-demo.jpg",
+          "caption": "A bassline from Oddstep One, played on Halo in Ableton Live (60 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "oddarp",
@@ -488,7 +516,14 @@
         "mac_mb": 4.2,
         "windows": "https://github.com/alittlesound/downloads/releases/download/oddarp-v1.1.1/OddArp-windows.zip",
         "windows_mb": 1.5
-      }
+      },
+      "demos": [
+        {
+          "file": "oddarp-demo.mp4",
+          "poster": "oddarp-demo.jpg",
+          "caption": "OddArp playing Halo in Ableton Live: chance, ratchets, lanes and dice (61 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "fmdrum81",
@@ -665,7 +700,14 @@
         "mac_mb": 4.2,
         "windows": "https://github.com/alittlesound/downloads/releases/download/halo-v1.2.2/Halo-windows.zip",
         "windows_mb": 1.5
-      }
+      },
+      "demos": [
+        {
+          "file": "halo-demo.mp4",
+          "poster": "halo-demo.jpg",
+          "caption": "Halo played by Meloddity in Ableton Live: damping, six models and four voices (58 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "alloy",
@@ -748,7 +790,14 @@
         "mac_mb": 6.1,
         "windows": "https://github.com/alittlesound/downloads/releases/download/alloy-v1.2.1/Alloy-windows.zip",
         "windows_mb": 2.2
-      }
+      },
+      "demos": [
+        {
+          "file": "alloy-demo.mp4",
+          "poster": "alloy-demo.jpg",
+          "caption": "Alloy played by Oddstep One in Ableton Live: bow, blow, resonators and space (60 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "knots",
@@ -831,7 +880,14 @@
         "mac_mb": 4.7,
         "windows": "https://github.com/alittlesound/downloads/releases/download/knots-v1.2.1/Knots-windows.zip",
         "windows_mb": 1.7
-      }
+      },
+      "demos": [
+        {
+          "file": "knots-demo.mp4",
+          "poster": "knots-demo.jpg",
+          "caption": "Knots played by Oddstep One in Ableton Live: browsing models, shaping and crushing (55 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "mist",
@@ -914,7 +970,14 @@
         "mac_mb": 4.4,
         "windows": "https://github.com/alittlesound/downloads/releases/download/mist-v1.1.1/Mist-windows.zip",
         "windows_mb": 1.6
-      }
+      },
+      "demos": [
+        {
+          "file": "mist-demo.mp4",
+          "poster": "mist-demo.jpg",
+          "caption": "Mist on a Halo melody in Ableton Live: four modes, freeze and trig (56 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "droplets",
@@ -997,7 +1060,14 @@
         "mac_mb": 4.9,
         "windows": "https://github.com/alittlesound/downloads/releases/download/droplets-v1.1.1/Droplets-windows.zip",
         "windows_mb": 1.8
-      }
+      },
+      "demos": [
+        {
+          "file": "droplets-demo.mp4",
+          "poster": "droplets-demo.jpg",
+          "caption": "Droplets on a Halo melody in Ableton Live: grains, freeze and buffer qualities (58 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "ebb",
@@ -1082,7 +1152,14 @@
         "mac_mb": 4.6,
         "windows": "https://github.com/alittlesound/downloads/releases/download/ebb-v1.1.1/Ebb-windows.zip",
         "windows_mb": 1.6
-      }
+      },
+      "demos": [
+        {
+          "file": "ebb-demo.mp4",
+          "poster": "ebb-demo.jpg",
+          "caption": "Ebb sending notes to Knots in Ableton Live: outputs, ramp modes, shape and slope (52 s, sound on)."
+        }
+      ]
     },
     {
       "slug": "orbs",
@@ -1167,7 +1244,14 @@
         "mac_mb": 4.7,
         "windows": "https://github.com/alittlesound/downloads/releases/download/orbs-v1.3.1/Orbs-windows.zip",
         "windows_mb": 1.7
-      }
+      },
+      "demos": [
+        {
+          "file": "orbs-demo.mp4",
+          "poster": "orbs-demo.jpg",
+          "caption": "Orbs playing Halo in Ableton Live: timing, spread, quantizer and déjà vu (54 s, sound on)."
+        }
+      ]
     }
   ]
 }
