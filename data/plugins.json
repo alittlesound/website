@@ -701,7 +701,7 @@
         {
           "file": "halo-demo.mp4",
           "poster": "halo-demo.jpg",
-          "caption": "Halo with two voices, played by OddArp (62 s, sound on)."
+          "caption": "Halo with four voices, played by OddArp: models, damping, and the LFO drawer with an ATTEN turned up (72 s, sound on)."
         }
       ]
     },
@@ -791,7 +791,7 @@
         {
           "file": "alloy-demo.mp4",
           "poster": "alloy-demo.jpg",
-          "caption": "Alloy’s bow, blow and resonators, plus the LFO drawer and randomize (67 s, sound on)."
+          "caption": "Alloy played by Oddstep One: bow, blow, resonators, and an LFO sweeping Brightness (78 s, sound on)."
         }
       ]
     },
@@ -881,7 +881,7 @@
         {
           "file": "knots-demo.mp4",
           "poster": "knots-demo.jpg",
-          "caption": "Choosing a Knots model, sweeping Timbre and Color, then the LFO drawer (72 s, sound on)."
+          "caption": "Choosing a Knots model, shaping Timbre and Color, then an LFO sweeping Timbre (80 s, sound on)."
         }
       ]
     },
@@ -971,7 +971,7 @@
         {
           "file": "mist-demo.mp4",
           "poster": "mist-demo.jpg",
-          "caption": "Mist on Halo, played by Meloddity (67 s, sound on)."
+          "caption": "Mist on Halo, played by Meloddity, with an LFO sweeping Position (82 s, sound on)."
         }
       ]
     },
@@ -1061,7 +1061,7 @@
         {
           "file": "droplets-demo.mp4",
           "poster": "droplets-demo.jpg",
-          "caption": "Droplets granulating Alloy, played by OddArp (72 s, sound on)."
+          "caption": "Droplets granulating Alloy, played by OddArp, with an LFO sweeping Density (79 s, sound on)."
         }
       ]
     },
@@ -1153,7 +1153,7 @@
         {
           "file": "ebb-demo.mp4",
           "poster": "ebb-demo.jpg",
-          "caption": "Ebb sending notes and CC to Knots (74 s, sound on)."
+          "caption": "Ebb sending notes and CC to Knots, sweeping its Timbre (79 s, sound on)."
         }
       ]
     },
