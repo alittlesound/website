@@ -126,7 +126,7 @@ The panel reads from top left to bottom right. Hover over most controls to see a
 | Control | What it does |
 |---|---|
 | **WINDOW** 75% / 100% / 150% / 200% | The size of the editor. The size is saved with your project. |
-| **Randomize all** | New settings for **T RATE** (kept near the clock, ×1/2 to ×2), **T BIAS**, **T JITTER** (usually left at 0), the **T · MODEL**, **X SPREAD**, **X BIAS**, **X STEPS** (kept at or right of the middle, so most notes stay in the scale), the X mode, the scale, **DÉJÀ VU**, **LENGTH**, the **GATES** knobs, Y's **SPREAD** and **BIAS**, and all eight LFOs. The clock, the T and X **RANGE**, the déjà vu switches, the root and everything under **MIDI OUT** stay as they are. |
+| **Randomize all** | New settings for **T RATE** (kept near the clock, ×2/3 to ×3/2), **T BIAS**, **T JITTER** (usually left at 0), the **T · MODEL**, **X SPREAD**, **X BIAS**, **X STEPS** (kept at or right of the middle, so most notes stay in the scale), the X mode, the scale, **DÉJÀ VU**, **LENGTH**, the **GATES** knobs, Y's **SPREAD** and **BIAS**, and all eight LFOs. The clock, the T and X **RANGE**, the déjà vu switches, the root and everything under **MIDI OUT** stay as they are. |
 
 ### DÉJÀ VU
 
@@ -430,14 +430,21 @@ Logic keeps the keyboard for its key commands while a MIDI effect is open. Click
 **Notes stop for a moment every 30 seconds.**
 That's the demo. Enter your licence key (see [Licence key and demo mode](#licence-key-and-demo-mode)).
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/orbs/manual/>, with a PDF to
+download.
+
+For help with Orbs, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 Orbs is Copyright © 2026 alittlesound studios LLC. All rights reserved. It is licensed, not sold: using it means you
 accept the end user licence agreement that comes with it (`LICENSE` in the download).
 
-Orbs uses open-source components (the random engine by Emilie Gillet under the MIT licence, the iPlug2 framework, the
-VST 3 and CLAP SDKs, the NanoVG drawing library and the Titillium Web fonts), which keep their own licences; they are
-listed in `NOTICE.md` in the download. Orbs is an independent project, based on the open-source code of a Eurorack
-random sampler module: it is not made, approved or supported by the module's maker, and its panel is its own design.
+Orbs uses open-source components, which keep their own licences; they are listed, with their licence texts, in
+`NOTICE.md` in the download. Orbs is an independent project, based on the open-source code of a Eurorack random
+sampler module: it is not made, approved or supported by the module's maker, and its panel is its own design.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

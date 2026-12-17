@@ -351,7 +351,7 @@ The LFOs can't modulate each other.
 
 The random settings are kept musical: delay mode about one time in six, **PITCH** on one of its notches (0, ±7, ±12,
 +4 or +3 semitones), **DRY / WET** at 40 % or more, **FEEDBACK** and **REVERB** at 60 % or less, the second knobs
-moderate (Pitch's the most), and the LFOs mostly slow (audio rate about one time in six). Nothing randomizes
+moderate (Pitch's the least), and the LFOs mostly slow (audio rate about one time in six). Nothing randomizes
 **SEED MODE**, **QUALITY**, **BUFFER**, **INPUT**, **OUTPUT**, **ROOT**, the MIDI channels or FREEZE.
 
 Randomizing changes your settings straight away. If you like what you have, save it as a preset in your DAW first.
@@ -451,14 +451,21 @@ FEEDBACK is too high. Turn it down, or lower INPUT.
 **The sound drops out for 2 seconds every 30 seconds.**
 Droplets is in demo mode. Enter your licence key (see [Licence key and demo mode](#licence-key-and-demo-mode)).
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/droplets/manual/>, with a PDF to
+download.
+
+For help with Droplets, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 Droplets is Copyright © 2026 alittlesound studios LLC. All rights reserved. It is licensed, not sold: using it means
 you accept the end user licence agreement that comes with it (`LICENSE` in the download).
 
-Droplets uses open-source components (the iPlug2 framework, the VST 3 and CLAP SDKs, the NanoVG drawing library and
-the Titillium Web fonts), which keep their own licences; they are listed in `NOTICE.md` in the download.
-Droplets is an independent project, inspired by an open-source Eurorack granular processor module, and is not made,
-approved or supported by the module's makers.
+Droplets uses open-source components, which keep their own licences; they are listed, with their licence texts, in
+`NOTICE.md` in the download. Droplets is an independent project, inspired by an open-source Eurorack granular
+processor module, and is not made, approved or supported by the module's makers.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

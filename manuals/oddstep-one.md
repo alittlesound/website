@@ -232,7 +232,7 @@ nudges them a little from where they are, 100 % rolls them anywhere in their ran
 
 | Lane | Range | Default | What it does | Off (M) |
 |---|---|---|---|---|
-| **Note** | 14 scale steps down to 21 up | the root | The step's note, counted in steps of the scale. The bar shows the note name. | Every step plays the root. |
+| **Note** | 14 scale steps down to 21 up | the root | The step's note, counted in steps of the scale. The bar shows the note name. | Every step starts from the root (pitch variation still applies). |
 | **Variation chance** | 0–100 % | 0 % | The chance the note moves this time. | No movement. |
 | **Range** | ±1–7 scale steps | ±2 | How far it can move, up or down. A move is always at least one scale step. | No movement. |
 
@@ -403,7 +403,7 @@ To keep exactly the variation you just heard, turn **Seed** on before you drag.
 ## Clock and transport
 
 - Oddstep One has no clock of its own. It plays while your DAW's transport runs and follows the DAW's tempo and song
-  position, so step 1 always falls on the start of a bar of the song.
+  position, counting every track from the start of the song: a 16-step track at 1/16 starts each bar on step 1.
 - When you stop the transport, or jump to another place (a loop, a locate), the notes that are playing end.
 - A change of tempo in the DAW takes effect straight away.
 - MIDI you play into Oddstep One passes through to the instrument, so you can still play it by hand.
@@ -479,8 +479,8 @@ That's demo mode. Enter your licence key (see [Licence key and demo mode](#licen
 Drag MIDI is part of the full version. Enter your licence key.
 
 **Every step plays the same note.**
-The track is in drum mode, or the Pitch tab's **Note** lane is switched off (**M**). Switch the track to **Melodic**,
-or switch the lane back on.
+The track is in drum mode, or the Pitch tab's **Note** lane is switched off (**M**) and no steps have pitch
+variation. Switch the track to **Melodic**, or switch the lane back on.
 
 **The Pitch tab says "Pitch (off)".**
 The track is in drum mode. Switch it to **Melodic** in the track settings.
@@ -501,14 +501,22 @@ Live doesn't load Audio Unit MIDI effects. Install the VST3 and rescan.
 **I can't type in the number pad.**
 Some DAWs don't pass the keyboard on to plug-ins. Click the digits on the pad instead.
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/oddstep-one/manual/>, with a PDF to
+download.
+
+For help with Oddstep One, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 Oddstep One is Copyright © 2026 alittlesound studios LLC. All rights reserved. It is licensed, not sold: using it
 means you accept the end user licence agreement that comes with it (`LICENSE` in the download).
 
-Oddstep One uses open-source components (the iPlug2 framework, the VST 3 and CLAP SDKs, the NanoVG drawing library
-and the Titillium Web fonts), which keep their own licences; they are listed in `NOTICE.md` in the download.
-Oddstep One's "controlled chance" features were inspired by a discontinued Eurorack sequencer; it is not made,
-approved or supported by that module's makers, and uses none of its firmware, manual text or panel design.
+Oddstep One uses open-source components, which keep their own licences; they are listed, with their licence texts, in
+`NOTICE.md` in the download. Oddstep One's "controlled chance" features were inspired by a discontinued Eurorack
+sequencer; it is not made, approved or supported by that module's makers, and uses none of its firmware, manual text
+or panel design.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

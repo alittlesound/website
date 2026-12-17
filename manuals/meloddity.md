@@ -191,7 +191,9 @@ Note names follow Logic and Live: middle C (MIDI note 60) is C3.
 
 **Picking a scale moves the faders.** When you choose a new scale in the panel, each step of the old scale hands
 its fader value to the same step of the new one: from Major to Minor, the major 3rd's value moves to the minor
-3rd, the major 6th's to the minor 6th, and so on. Faders outside the new scale end at 0 %. So the melody stays in
+3rd, the major 6th's to the minor 6th, and so on. Between scales with a different number of notes (to or from a
+pentatonic), and for a raised fader outside the old scale, the value moves to the nearest note of the new scale;
+where two land on one fader, the larger stays. Every fader outside the new scale ends at 0 %. So the melody stays in
 the scale that Harmony uses. You can still raise an out-of-scale fader afterwards for a passing note. Changing
 the key doesn't need this: the faders already count from the root. Automation and loading a project never move the
 faders.
@@ -404,15 +406,22 @@ Drag MIDI is part of the full version. Enter your licence key.
 Live doesn't load Audio Unit MIDI effects: use the VST3 version, and check that Live's VST3 plug-in folder is
 switched on in its settings.
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/meloddity/manual/>, with a PDF to
+download.
+
+For help with Meloddity, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 Meloddity is Copyright © 2026 alittlesound studios LLC. All rights reserved. It is licensed, not sold: using it
 means you accept the end user licence agreement that comes with it (`LICENSE` in the download).
 
-Meloddity uses open-source components (the iPlug2 framework, the VST 3 and CLAP SDKs, the NanoVG drawing library
-and the Titillium Web fonts), which keep their own licences; they are listed in `NOTICE.md` in the download.
-Meloddity is an independent project: the way its faders, rhythm knobs and dice work was inspired by a Eurorack
-stochastic sequencer module, and it contains no code, text or panel design from it and is not affiliated with or
-endorsed by its maker.
+Meloddity uses open-source components, which keep their own licences; they are listed, with their licence texts, in
+`NOTICE.md` in the download. Meloddity is an independent project: the way its faders, rhythm knobs and dice work was
+inspired by a Eurorack stochastic sequencer module, and it contains no code, text or panel design from it and is not
+affiliated with or endorsed by its maker.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

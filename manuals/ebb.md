@@ -189,7 +189,7 @@ the quickest way to see what the knobs are doing.
 | Control | Choices | What it does |
 |---|---|---|
 | **RAMP** | **AD**, **LOOP** (default), **AR** | **AD**: a trig plays an attack, then a decay. **LOOP**: the slope cycles on its own, like an LFO. **AR**: attack, hold at the top while the note is held, then release. The line under the buttons repeats this. |
-| **RANGE** | **SLOW**, **MEDIUM** (default) | How slow or fast **FREQUENCY** goes with the **FREE** clock: **SLOW** reaches cycles of minutes, **MEDIUM** up to about 20 cycles a second. It matters only with the **FREE** clock (and for the few pulses while Ebb learns a new clock). |
+| **RANGE** | **SLOW**, **MEDIUM** (default) | How slow or fast **FREQUENCY** goes with the **FREE** clock: **SLOW** reaches cycles of minutes, **MEDIUM** up to about 30 cycles a second (32 Hz), as the caption under the **RANGE** buttons says ("minutes ‹ › about 30 per second"). It matters only with the **FREE** clock (and for the few pulses while Ebb learns a new clock). |
 
 ### OUTPUTS
 
@@ -421,14 +421,21 @@ Logic keeps the keyboard for its key commands while a MIDI effect is open. Click
 **Notes stop for a moment every 30 seconds.**
 That's the demo. Enter your licence key (see [Licence key and demo mode](#licence-key-and-demo-mode)).
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/ebb/manual/>, with a PDF to
+download.
+
+For help with Ebb, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 Ebb is Copyright © 2026 alittlesound studios LLC. All rights reserved. It is licensed, not sold: using it means you
 accept the end user licence agreement that comes with it (`LICENSE` in the download).
 
-Ebb uses open-source components (the slope engine by Emilie Gillet under the MIT licence, the iPlug2 framework, the
-VST 3 and CLAP SDKs, the NanoVG drawing library and the Titillium Web fonts), which keep their own licences; they are
-listed in `NOTICE.md` in the download. Ebb is an independent project, based on the open-source code of a Eurorack
-tidal modulator module: it is not made, approved or supported by the module's maker, and its panel is its own design.
+Ebb uses open-source components, which keep their own licences; they are listed, with their licence texts, in
+`NOTICE.md` in the download. Ebb is an independent project, based on the open-source code of a Eurorack tidal
+modulator module: it is not made, approved or supported by the module's maker, and its panel is its own design.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

@@ -570,15 +570,21 @@ Knots received All Sound Off (CC 120), which some DAWs send when you stop or pre
 Check the CC isn't one of the reserved ones listed under [MIDI learn](#midi-learn). In VST3 hosts, if a controller
 doesn't respond, try sending it on MIDI channel 1.
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/knots/manual/>, with a PDF to
+download.
+
+For help with Knots, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 Knots is Copyright © 2026 alittlesound studios LLC. All rights reserved. It is licensed, not sold: using it means
 you accept the end user licence agreement that comes with it (`LICENSE` in the download).
 
-Knots uses open-source components (the oscillator sound engine by Emilie Gillet and a sample-rate converter, both
-under the MIT licence, the iPlug2 framework, the VST 3 and CLAP SDKs, the NanoVG drawing library and the Titillium
-Web fonts), which keep their own licences; they are listed in `NOTICE.md` in the download.
-Knots is an independent project, inspired by an open-source Eurorack oscillator module; it is not made, approved
-or supported by the module's makers, and its panel is its own design.
+Knots uses open-source components, which keep their own licences; they are listed, with their licence texts, in
+`NOTICE.md` in the download. Knots is an independent project, inspired by an open-source Eurorack oscillator module;
+it is not made, approved or supported by the module's makers, and its panel is its own design.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.
