@@ -1,5 +1,5 @@
 {
-  "_about": "Every plug-in on the site. The two with the latest 'added' show on the home page. category: instruments | effects | midi. licence: own | credited | gpl. checkout: the Polar checkout link for the licence key (null until it exists). downloads: the public zip links {version, mac, windows, mac_mb, windows_mb}, from the releases of github.com/alittlesound/downloads: https://github.com/alittlesound/downloads/releases/download/<plugin>-v<version>/<Name>-mac.zip (and -windows.zip) (null until they exist; the plug-in runs in demo mode until a key is entered). demo: audio | midi (what demo mode interrupts). demo_drag_locked / demo_export_locked: true where Drag MIDI / Export MIDI is locked in demo mode.",
+  "_about": "Every plug-in on the site. The two with the latest 'added' show on the home page. category: instruments | effects | midi. licence: own | credited | gpl. checkout: the Polar checkout link for the licence key (null until it exists). downloads: the public zip links {version, mac, windows, mac_mb, windows_mb}, from the releases of github.com/alittlesound/downloads: https://github.com/alittlesound/downloads/releases/download/<plugin>-v<version>/<Name>-mac.zip (and -windows.zip) (null until they exist; the plug-in runs in demo mode until a key is entered). what_is_new: the first paragraph of the 'What is new' box for plug-ins not on Eurorack code (the 8 on Eurorack code share one text in build.py; the Odd plug-ins have no box). demo: audio | midi (what demo mode interrupts). demo_drag_locked / demo_export_locked: true where Drag MIDI / Export MIDI is locked in demo mode.",
   "plugins": [
     {
       "slug": "crunchbaby",
@@ -15,7 +15,7 @@
       "formats": "VST3, Audio Unit, CLAP",
       "based_on": [
         "CrunchBaby is inspired by the Erica Synths Pērkons HD-01, a four-voice hardware drum machine known for its aggressive, crunchy sound.",
-        "It contains none of Erica Synths’ code, and its panel is its own design."
+        "It contains none of Erica Synths’ code, while the panel and layout are inspired by the original design."
       ],
       "different": [
         [
@@ -61,19 +61,13 @@
           "Dice for each voice, track, LFO, the delay and the compressor, or everything at once."
         ]
       ],
-      "licence": "credited",
+      "licence": "own",
       "credits": [
         [
           "CrunchBaby",
-          "the filter, delay, compressor, LFOs, sequencer, voice engine framework and panel",
+          "the drum engines, filter, delay, compressor, LFOs, sequencer and panel",
           "© 2026 alittlesound studios",
           "alittlesound studios licence"
-        ],
-        [
-          "Drum engine designs",
-          "the nine engines follow the designs of Percolator’s drum engines",
-          "© 2026 Steve A",
-          "MIT"
         ]
       ],
       "not_affiliated": "CrunchBaby is not made, approved or supported by Erica Synths. “Pērkons” is their name, used here only to say what inspired it.",
@@ -93,7 +87,8 @@
         "mac_mb": 5.8,
         "windows": "https://github.com/alittlesound/downloads/releases/download/crunchbaby-v1.2.1/CrunchBaby-windows.zip",
         "windows_mb": 2.5
-      }
+      },
+      "what_is_new": "CrunchBaby is not built on anyone else’s code: its nine drum engines were designed from scratch, as were the filter, the stereo delay, the compressor and the sequencer. What we added beyond the hardware: every engine on every voice, eight LFOs that show their movement on the knobs, probability, ratchets with their own chance, micro-timing and parameter locks on every step, and patterns you can drag into your DAW as MIDI clips."
     },
     {
       "slug": "terrain",
@@ -206,8 +201,8 @@
       "card": "Twelve faders, melody and rhythm dice, harmony, and four LFOs on the rhythm knobs.",
       "formats": "VST3, Audio Unit MIDI FX, CLAP",
       "based_on": [
-        "The way Meloddity’s faders, rhythm knobs and dice work was inspired by a Eurorack stochastic sequencer module, working from that module’s published manual.",
-        "Meloddity is written from scratch: it contains no code, text or panel design from the module."
+        "Meloddity is inspired by a popular Eurorack sequencer, but it is designed from scratch.",
+        "It contains no code, text or panel design from that module."
       ],
       "different": [
         [
@@ -442,7 +437,7 @@
         {
           "file": "oddstep-one-demo.mp4",
           "poster": "oddstep-one-demo.jpg",
-          "caption": "A bassline from Oddstep One, played on Halo in Ableton Live (60 s, sound on)."
+          "caption": "A melody from Oddstep One, played on Halo in Ableton Live (60 s, sound on)."
         }
       ]
     },
@@ -459,7 +454,7 @@
       "card": "Every note rolls its own dice: octave jumps, ratchet ranges, gate changes and ties.",
       "formats": "VST3, Audio Unit MIDI FX, CLAP",
       "based_on": [
-        "OddArp is from the same family as Oddstep. Its ratchet repeat ranges were inspired by a hardware synthesizer’s arpeggiator, and its Capture by a Eurorack random looping sequencer.",
+        "OddArp is from the same family as Oddstep. Its ratchet repeat ranges were inspired by a hardware synthesizer’s arpeggiator, and its Capture by the Turing Machine, Music Thing Modular’s open-source Eurorack random looping sequencer.",
         "It is written from scratch and contains no code, text or panel design from either."
       ],
       "different": [
@@ -507,7 +502,7 @@
           "alittlesound studios licence"
         ]
       ],
-      "not_affiliated": "OddArp is an independent project, not affiliated with the makers of the instruments that inspired it.",
+      "not_affiliated": "OddArp is an independent project, not affiliated with the makers of the instruments that inspired it. “Turing Machine” is Music Thing Modular’s name, used here only to say what inspired it.",
       "demo": "midi",
       "demo_drag_locked": true,
       "downloads": {
@@ -538,7 +533,7 @@
       "card": "The LXR-02 firmware’s six-voice drum engine and sequencer, on one big panel.",
       "formats": "VST3, Audio Unit, CLAP",
       "based_on": [
-        "FMDrum81 is built on the open-source LXR-02 firmware by Erica Synths, originally written by Julian Schmidt of Sonic Potions. The firmware’s own sound engine and sequencer run inside the plug-in, so the voices, effects and sequencer behave like the hardware’s.",
+        "FMDrum81 is built on the open-source LXR-02 firmware by Erica Synths, originally written by Julian Schmidt of Sonic Potions. The firmware’s sound engine runs inside the plug-in, so the voices and effects behave like the hardware’s, and the sequencer is built on the firmware’s step engine, extended with per-track play direction, per-step ratchet chance, following your DAW’s song position and a 16-pattern grid editor.",
         "It is a modified version of that firmware, not official Erica Synths software. It reads and writes LXR-02 kit files."
       ],
       "different": [
@@ -595,7 +590,7 @@
         ],
         [
           "FMDrum81",
-          "the desktop port, plug-in, panel, lane direction, ratchet chance, randomizers and MIDI export",
+          "the desktop port, plug-in, panel, play direction, ratchet chance, song-position following, 16-pattern grid editor, randomizers and MIDI export",
           "© 2026 alittlesound studios",
           "GPL-3.0-only"
         ]
@@ -617,7 +612,8 @@
         "mac_mb": 20.3,
         "windows": "https://github.com/alittlesound/downloads/releases/download/fmdrum81-v1.4.2/FMDrum81-windows.zip",
         "windows_mb": 5.3
-      }
+      },
+      "what_is_new": "FMDrum81 is based on the open-source LXR-02 firmware. Our work was to bring it into the DAW and build on it: the firmware’s step engine now plays each track forward, in reverse, ping-pong or at random, every step has its own ratchet chance, the sequencer follows your DAW’s song position, and a grid editor holds 16 patterns. We added randomizers, MIDI export and a new panel too."
     },
     {
       "slug": "halo",
@@ -633,7 +629,7 @@
       "formats": "VST3, Audio Unit, CLAP",
       "based_on": [
         "Halo’s sound engine is the open-source code of a Eurorack resonator module by Émilie Gillet, checked sample for sample against the original.",
-        "It began as Halo for the Akai MPC, our earlier conversion; this is its desktop version, with the same engine and every control on one panel."
+        "Everything around the engine (the panel, attenuverters, LFOs and MIDI playing) is new, with every control on one panel."
       ],
       "different": [
         [
@@ -681,7 +677,7 @@
         ],
         [
           "Engine interface and sample-rate converter",
-          "from the open-mpc project",
+          "from open-source code",
           "© 2026 sd88me",
           "MIT"
         ],
@@ -723,7 +719,7 @@
       "formats": "VST3, Audio Unit, CLAP",
       "based_on": [
         "Alloy’s sound engine is the open-source code of a Eurorack modal synthesis module by Émilie Gillet, checked sample for sample against the original, hidden Dark Voice included.",
-        "It began as Alloy for the Akai MPC, our earlier conversion; this is its desktop version, with both pages on one panel."
+        "Everything around the engine (the knobs, attenuverters, LFOs and MIDI playing) is new, with every control on one panel."
       ],
       "different": [
         [
@@ -771,7 +767,7 @@
         ],
         [
           "Engine interface and sample-rate converter",
-          "from the open-mpc project",
+          "from open-source code",
           "© 2026 sd88me",
           "MIT"
         ],
@@ -813,7 +809,7 @@
       "formats": "VST3, Audio Unit, CLAP",
       "based_on": [
         "Knots’ sound engine is the open-source code of a Eurorack macro-oscillator module by Émilie Gillet, checked sample for sample against the original.",
-        "It began as Knots for the Akai MPC, our earlier conversion; this is its desktop version, with every page on one panel."
+        "Everything around the engine (the voices, envelope, attenuverters, LFOs and MIDI playing) is new, with every control on one panel."
       ],
       "different": [
         [
@@ -861,7 +857,7 @@
         ],
         [
           "Engine interface and sample-rate converter",
-          "from the open-mpc project",
+          "from open-source code",
           "© 2026 sd88me",
           "MIT"
         ],
@@ -903,7 +899,7 @@
       "formats": "VST3, Audio Unit, CLAP",
       "based_on": [
         "Mist’s texture engine is the open-source code of a Eurorack granular texture module by Émilie Gillet, checked sample for sample against the original.",
-        "It began as Mist for the Akai MPC, our earlier conversion; this is its desktop version, with every page on one panel."
+        "Everything around the engine (the controls around the processor, attenuverters, LFOs, Pitch Follow and MIDI) is new, with every control on one panel."
       ],
       "different": [
         [
@@ -951,7 +947,7 @@
         ],
         [
           "Engine interface and sample-rate converter",
-          "from the open-mpc project",
+          "from open-source code",
           "© 2026 sd88me",
           "MIT"
         ],
@@ -993,7 +989,7 @@
       "formats": "VST3, Audio Unit, CLAP",
       "based_on": [
         "Droplets’ engine is the open-source code of a Eurorack granular processor module by Émilie Gillet, checked sample for sample against the original.",
-        "It began as Droplets for the Akai MPC, our earlier conversion; this is its desktop version, with every page on one panel."
+        "Everything around the engine (the controls around the processor, attenuverters, LFOs, Seed and Freeze, Pitch Follow and MIDI) is new, with every control on one panel."
       ],
       "different": [
         [
@@ -1041,7 +1037,7 @@
         ],
         [
           "Engine interface and sample-rate converter",
-          "from the open-mpc project",
+          "from open-source code",
           "© 2026 sd88me",
           "MIT"
         ],

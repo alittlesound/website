@@ -25,6 +25,7 @@ CAT_BY_ID = {c["id"]: c for c in CATS}
 NEWEST = sorted(PLUGINS, key=lambda p: p["added"], reverse=True)
 BUNDLES = json.loads((ROOT / "data/bundles.json").read_text())["bundles"]
 BY_SLUG = {p["slug"]: p for p in PLUGINS}
+BUNDLE_BY_SLUG = {b["slug"]: b for b in BUNDLES}
 
 
 def e(s):
@@ -317,16 +318,37 @@ def catalog(cat=None):
     write(path, layout(pg, title, f"{title} from alittlesound studios: {hint}.", "products", body))
 
 
-def licence_text(pg, p):
+# The "What is new" box on a product page. The plug-ins on open-source Eurorack code share one opening
+# paragraph; the drum machines have their own (what_is_new in plugins.json); the Odd plug-ins have no box.
+EURORACK_NEW = ("Our work was mainly to bring a Eurorack module into the DAW, with its own built-in modulation "
+                "sources, so that it can be modulated as freely as its Eurorack counterpart. The foundation is the "
+                "open-source code, and we looked for creative additions that make it as flexible as possible in a "
+                "typical DAW setup.")
+
+
+def what_is_new(pg, p):
     n = e(p["name"])
-    if p["licence"] == "own":
-        return f'''<p>{n} is entirely our own work, written from scratch. It is sold under the alittlesound studios licence: buy it once and use it on your own computers.</p>'''
+    eurorack = p["slug"] in BUNDLE_BY_SLUG["eurorack-style"]["plugins"]
+    intro = EURORACK_NEW if eurorack else p.get("what_is_new")
+    if not intro:
+        return ""
     if p["licence"] == "credited":
-        return f'''<p>Most of {n} is our own work, sold under the alittlesound studios licence. The parts listed under the MIT licence come from other people’s open-source code. That licence lets anyone use, change and sell software built on the code, as long as the original copyright and licence notices go with it.</p>
+        body = f'''<p>{e(intro)} We may sell it because that original code is released under the MIT licence, which lets anyone use, change and sell software built on it, as long as the original copyright and licence notices go with it.</p>
 <p>Every download includes those notices in full, and they are listed on our Open source page.</p>'''
-    src = SITE.get("source_repo") or pg.url("open-source", p["slug"])
-    return f'''<p>The GNU GPL lets anyone charge for copies of GPL software, as long as every buyer also gets the complete source code under the same licence. So {n} comes with its full source, and you are free to study it, change it and share it under the GPL. Your {price(p)} pays for the ready-to-use, signed plug-in and its support.</p>
+    elif p["licence"] == "gpl":
+        src = SITE.get("source_repo") or pg.url("open-source", p["slug"])
+        body = f'''<p>{e(intro)} We may sell it because the original code is released under the GNU GPL, which lets anyone charge for copies as long as every buyer also gets the complete source code under the same licence.</p>
+<p>So {n} comes with its full source, and you are free to study it, change it and share it under the GPL. Your {price(p)} pays for the ready-to-use, signed plug-in and its support.</p>
 <div class="btn-row" style="margin-bottom:14px"><a class="btn btn-cream" href="{e(src)}">Get the source code</a></div>'''
+    else:
+        body = f'''<p>{e(intro)}</p>
+<p>{n} is entirely our own work, sold under the alittlesound studios licence: buy it once and use it on your own computers.</p>'''
+    return f'''<div>
+      <h2>What is new</h2>
+      {body}
+      <p>{e(p["not_affiliated"])}</p>
+      <a class="btn btn-line" href="{pg.url("open-source", p["slug"])}">Full licence texts</a>
+    </div>'''
 
 
 def product(p):
@@ -338,6 +360,10 @@ def product(p):
     based = "".join(f"<p>{e(x)}</p>" for x in p["based_on"])
     credits = "".join(f'<li><strong>{e(w)}</strong>: {e(d)}. {e(c)}. <span class="lic">{e(l)}</span></li>'
                       for w, d, c, l in p["credits"])
+    new_box = what_is_new(pg, p)
+    # No "What is new" box (the Odd plug-ins): the not-affiliated line and licence link go under the credits.
+    own_note = "" if new_box else (f'\n      <p class="muted" style="margin-top:14px">{e(p["not_affiliated"])} '
+                                   f'<a href="{pg.url("open-source", p["slug"])}">Full licence texts</a></p>')
     is_new = p in NEWEST[:2]
     note = "Free demo download · Licence key by email · Tax handled by Polar" if p.get("checkout") else "Available soon · Free demo download · Licence key by email"
     manual_link = manual_nav = manual_help = ""
@@ -402,14 +428,9 @@ def product(p):
       <h2>Who wrote what</h2>
       <ul class="credits">{credits}
         <li><strong>Plug-in framework and formats</strong>: iPlug2 (zlib), VST 3 SDK (MIT), CLAP (MIT), NanoVG (zlib).</li>
-      </ul>
+      </ul>{own_note}
     </div>
-    <div>
-      <h2>Why we can sell it</h2>
-      {licence_text(pg, p)}
-      <p>{e(p["not_affiliated"])}</p>
-      <a class="btn btn-line" href="{pg.url("open-source", p["slug"])}">Full licence texts</a>
-    </div>
+    {new_box}
   </div>
 </div></section>
 

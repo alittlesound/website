@@ -712,7 +712,7 @@ means you accept the end user licence agreement that comes with it (`LICENSE` in
 CrunchBaby uses open-source components (the iPlug2 framework, the VST 3 and CLAP SDKs, the NanoVG drawing library
 and the Inter, Space Grotesk and JetBrains Mono fonts), which keep their own licences; they are listed in
 `NOTICE.md` in the download. CrunchBaby is an independent project, inspired by the Erica Synths Pērkons HD-01 drum
-machine: it is not made, approved or supported by Erica Synths, it contains none of their code, and its panel is its
-own design.
+machine: it is not made, approved or supported by Erica Synths, it contains none of their code, while the panel and
+layout are inspired by the original design.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

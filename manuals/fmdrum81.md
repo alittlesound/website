@@ -5,8 +5,9 @@
 ![The FMDrum81 editor](images/FMDrum81.png)
 
 FMDrum81 is a drum machine plug-in with six FM and virtual-analogue drum voices, four effect buses and a
-64-step sequencer. It is built on the open-source LXR-02 firmware by Erica Synths: the firmware's own sound engine
-and sequencer run inside the plug-in, so the voices, effects and sequencer behave like the hardware's. FMDrum81
+64-step sequencer. It is built on the open-source LXR-02 firmware by Erica Synths: the firmware's sound engine runs
+inside the plug-in, so the voices and effects behave like the hardware's, and the sequencer is built on the
+firmware's step engine, extended with song-position following and a 16-pattern grid editor. FMDrum81
 puts every control on one full-size panel, with no menu diving, and adds randomizers, per-lane play direction,
 ratchet chance and MIDI export. It follows your DAW's tempo and transport, and every voice can also be played from
 MIDI notes.
