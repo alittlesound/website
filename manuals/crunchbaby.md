@@ -21,7 +21,7 @@ but it isn't made, approved or supported by Erica Synths.
 - **Sequencer:** 4 tracks × 64 steps × 16 patterns, with per-step velocity, note, probability, ratchets,
   micro-timing and two parameter locks; per-track length, play mode and Euclidean generator; shuffle.
 - Follows your DAW's song position, tempo and loops; or play the voices from MIDI notes 36–39.
-- **Drag patterns into your DAW** as MIDI clips, or export them as .mid files.
+- **Drag patterns into your DAW** as MIDI clips, or export them as .mid files (full version).
 - Every knob has its own **MIDI CC**.
 - Dice buttons for new sounds, beats, LFOs, delay and compressor settings; **Init all**.
 - Window sizes 75 %, 100 %, 150 % and 200 %.
@@ -77,7 +77,9 @@ CrunchBaby is paid software. Until you enter a licence key it runs as a **demo**
 badge shows next to the **CrunchBaby** title at the top left, where the version number is, and the sound goes quiet
 for 2 seconds every 30 seconds, with short fades so it doesn't click.
 
-You can drag patterns into your DAW in demo mode too: the demo's quiet gaps are in the sound, not in the MIDI.
+**Drag MIDI** and **Export MIDI…** are part of the full version. In demo mode, pressing either one opens the
+licence panel instead ("Drag MIDI and Export MIDI are part of the full version. Enter your licence key to use
+them.").
 
 ### Entering your key
 
@@ -119,7 +121,7 @@ its own activation.
 6. Turn the **OPTO COMP**'s **Amount** up from **Off** and lower **Threshold** until the **GR** meter moves.
 7. For quick ideas, click a dice button: the one at the top of a voice for a new sound, the red one for a new beat,
     **All sounds** or **All beats** for all four.
-8. When you like a pattern, press **Drag MIDI** and drag it onto a MIDI track in your DAW.
+8. When you like a pattern, press **Drag MIDI** and drag it onto a MIDI track in your DAW (full version).
 
 ## The panel
 
@@ -488,7 +490,10 @@ Live), so the clip plays CrunchBaby's voices when you put it on CrunchBaby's tra
 
 - **Drag MIDI:** press the button and drag onto a MIDI or instrument track in your DAW. Put clips one after
   another for a song.
-- **Export MIDI…:** saves a file (named "Crunch pattern 1.mid" and so on) where you choose.
+- **Export MIDI…:** saves a file (named "Crunch pattern 1.mid" and so on) where you choose. If the file can't be
+  saved, CrunchBaby shows a message with its path and the reason. On a Mac, if it won't save to your Desktop,
+  Documents or Downloads folder, save it somewhere else, such as your Music folder or an external drive. macOS's privacy settings can stop a plug-in from writing to those three folders. To allow it, go
+  to **System Settings → Privacy & Security → Files and Folders** and allow your DAW.
 
 What the clip holds: each step that is on, with its velocity, ratchets and **Shift** timing. Shorter tracks repeat
 within the clip, and reverse and ping-pong tracks are written in their order. What it leaves out: **Prob** (every
@@ -497,7 +502,7 @@ forward), **Note**, the locks and **Shuffle**.
 
 When you play CrunchBaby from such clips, set **RUN WITH DAW** to **Off**, or the sequencer plays along with them.
 
-Dragging and exporting work in demo mode too.
+Dragging and exporting are part of the full version: in demo mode, both buttons open the licence panel.
 
 ## LFOs
 
@@ -663,8 +668,8 @@ shape, **Shuffle** and so on) have no CC. Many of them can still be automated fr
 - **Ghost notes:** add steps with low **Vel** and **Prob** around 50 % between the main hits.
 - **Dub delay:** **Sync** at **1/8D**, **Feedback** high, and an LFO on a voice's **Send** with **Retrig** on.
 - **Moving hats:** aim an LFO at the Noise Hat's **Decay** or **Cutoff**, synced to **1 bar**.
-- **Grit:** the filter bites harder the louder it's driven; pair a high **Level** with some voice **Drive**, then
-  tame it with the master **Volume**.
+- **Grit:** the filter bites harder on a loud, bright engine sound (a high **Fold**, for example). Add some voice
+  **Drive** after it for more grit, then tame it with the master **Volume**.
 - **A/B the modulation:** click the chips in the drawer bar to switch LFOs off and on without losing their settings.
 
 ## Troubleshooting
@@ -672,11 +677,20 @@ shape, **Shuffle** and so on) have no CC. Many of them can still be automated fr
 **I press play but hear nothing.**
 Check that **RUN WITH DAW** is **On**, that the pattern has steps (pattern buttons with steps are solid), and that
 no voice is muted or another one soloed. Click a voice number: if you hear it, the sound is fine. Check each voice's
-**Level** and **Cutoff** (a low cutoff in **HP** or a high one in **LP** can hide a voice), and the master
+**Level** and **Cutoff** (a high cutoff in **HP** or a low one in **LP** can hide a voice), and the master
 **Volume**.
 
 **The sound drops out for 2 seconds now and then.**
 That's the demo. Enter your licence key (see [Licence key and demo mode](#licence-key-and-demo-mode)).
+
+**Drag MIDI or Export MIDI opens the licence panel.**
+Drag MIDI and Export MIDI are part of the full version. Enter your licence key (see
+[Licence key and demo mode](#licence-key-and-demo-mode)).
+
+**An exported MIDI file won't save (Mac).**
+macOS's privacy settings can stop a plug-in from writing to your Desktop, Documents and Downloads folders. Save it
+somewhere else, such as your Music folder or an external drive, or go to **System Settings → Privacy & Security →
+Files and Folders** and allow your DAW.
 
 **The beat plays twice, or doubles.**
 You're playing CrunchBaby from a MIDI clip while its sequencer runs too. Set **RUN WITH DAW** to **Off**, or mute
@@ -704,15 +718,22 @@ The delay holds times longer than 2.6 seconds to 2.6 seconds (for example **1 ba
 **The editor is too big or too small.**
 Use the **WINDOW** buttons at the top right. The LFO drawer makes the window taller; close it with **LFOs**.
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/crunchbaby/manual/>, with a PDF to
+download.
+
+For help with CrunchBaby, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 CrunchBaby is Copyright © 2026 alittlesound studios LLC. All rights reserved. It is licensed, not sold: using it
 means you accept the end user licence agreement that comes with it (`LICENSE` in the download).
 
-CrunchBaby uses open-source components (the iPlug2 framework, the VST 3 and CLAP SDKs, the NanoVG drawing library
-and the Inter, Space Grotesk and JetBrains Mono fonts), which keep their own licences; they are listed in
+CrunchBaby uses open-source components, which keep their own licences; they are listed, with their licence texts, in
 `NOTICE.md` in the download. CrunchBaby is an independent project, inspired by the Erica Synths Pērkons HD-01 drum
-machine: it is not made, approved or supported by Erica Synths, it contains none of their code, while the panel and
-layout are inspired by the original design.
+machine: it is not made, approved or supported by Erica Synths. It contains none of Erica Synths' code, while the
+panel and layout are inspired by the original design.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

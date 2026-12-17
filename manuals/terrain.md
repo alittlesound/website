@@ -490,6 +490,14 @@ Terrain again.
 **Hits sound cut short, or don't sound at all, in my sampler.**
 Switch **NOTES** to **GATE**.
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/terrain/manual/>, with a PDF to
+download.
+
+For help with Terrain, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 Terrain is **free software**, licensed under the **GNU General Public License, version 3 or later** (GPL-3.0). The
@@ -497,26 +505,17 @@ full licence text is in `LICENSE` in the download. You may copy, share and chang
 licence. Buying Terrain gets you a licence key that removes the demo limits; it doesn't take away any of the
 freedoms the GPL gives you.
 
-Who wrote which part:
-
-- **The pattern engine**: Copyright 2011–2012 Emilie Gillet, under the GPL, version 3 or later. Terrain uses it with
-  small changes so that it runs inside a plug-in (one engine for each copy of Terrain, and settings taken from the
-  plug-in).
-- **The AVR library** the engine relies on: Copyright 2009 Emilie Gillet, under GPL-3.0.
-- **Terrain itself** (the engine's main loop for the plug-in, the DAW clock, the LFOs, the MIDI notes, the plug-in
-  and its user interface): Copyright 2026 alittlesound, under the GPL, version 3 or later.
+Terrain's pattern engine is based on the open-source code of a Eurorack drum sequencer module, which is also under
+the GPL. Who wrote which part, and the other open-source components Terrain includes with their licences, are listed
+in `NOTICE.md` in the download.
 
 **No warranty.** Terrain comes with no warranty, to the extent permitted by law, as the GPL sets out in sections 15
 and 16 of `LICENSE`.
 
-**Source code.** Terrain's source code is available at
+**Source code.** Terrain's complete source code is available at
 <https://github.com/alittlesound/fmdrum81-terrain-source>.
 
-Terrain is an independent project, based on the open-source code of a Eurorack drum sequencer module. It is not
-made, approved or supported by the module's maker, and its panel is its own design.
-
-Terrain also includes open-source components that keep their own licences: the iPlug2 framework (zlib-style
-licence), the Steinberg VST 3 SDK (MIT), CLAP (MIT), the NanoVG drawing library (zlib) and the Titillium Web font
-(SIL Open Font License 1.1). They are listed in `NOTICE.md` in the download, with their licence texts.
+Terrain is an independent project: it is not made, approved or supported by the module's maker, and its panel is
+its own design.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

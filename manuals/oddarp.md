@@ -163,7 +163,7 @@ which switch on and off (red when on).
 | **Velocity** | As played, Fixed 40, 60, 80, 100 or 127; default As played | **As played**: every note takes the velocity of the key you pressed last. **Fixed**: always that velocity. |
 | **Hold** | Off/On, default Off | The arp keeps playing the notes after you let go (see [Hold and Retrigger](#hold-and-retrigger)). |
 | **MIDI channel** | Same as in, 1-16; default Same as in | The channel the arp's notes go out on. **Same as in**: the channel of the key you pressed last. |
-| **Retrigger** | New chord, Free; default New chord | **New chord**: a new chord starts the arp from its first note. **Free**: the arp keeps its place in the bar. |
+| **Retrigger** | New chord, Free; default New chord | **New chord**: a new chord (with **Hold** off) starts the arp from its first note. **Free**: the arp keeps its place in the bar. |
 
 ### CHANCE
 
@@ -257,7 +257,7 @@ hold keys keeps those keys.
 **Retrigger** decides where the arp starts:
 
 - **New chord** (default): when you start a chord after letting go of all keys, the arp starts again from its first
-  note on the next step.
+  note on the next step. With **Hold** on, a new chord takes over at the arp's current place in the pattern.
 - **Free**: the arp keeps counting from the start of the song, so its position in the pattern stays tied to the bar,
   whenever you press the keys.
 
@@ -355,9 +355,9 @@ The clip is the arp of the last notes you played (the last chord that was held o
 current settings, chances and lanes, on the arp's MIDI channel. If you haven't played anything yet, it uses a
 C major chord (C3, E3, G3). The file carries the song's tempo and a 4/4 time signature.
 
-To export exactly what you heard, lock the **Seed** or **Capture** a loop first. Without them the clip rolls its own
-dice, so it has the same character but not the same notes. With **Capture** on, the clip starts from the captured
-loop.
+With **Capture** on, Drag MIDI exports the captured loop, as you hear it. Without Capture, lock the **Seed** to
+export the same notes you heard, and set **Retrigger** to **Free** so they come in the same order. Without either,
+the clip rolls its own dice, so it has the same character but not the same notes.
 
 ## Using OddArp in your DAW
 
@@ -442,14 +442,22 @@ Drag MIDI is part of the full version. Enter your licence key.
 Live doesn't load Audio Unit MIDI effects: use the VST3 version, and check that Live's VST3 plug-in folder is
 switched on in its settings.
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/oddarp/manual/>, with a PDF to
+download.
+
+For help with OddArp, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 OddArp is Copyright © 2026 alittlesound studios LLC. All rights reserved. It is licensed, not sold: using it means
 you accept the end user licence agreement that comes with it (`LICENSE` in the download).
 
-OddArp uses open-source components (the iPlug2 framework, the VST 3 and CLAP SDKs, the NanoVG drawing library and
-the Titillium Web fonts), which keep their own licences; they are listed in `NOTICE.md` in the download.
-OddArp is an independent project: its ratchet repeat ranges were inspired by a hardware synthesizer's arpeggiator,
-and its Capture by a Eurorack random looping sequencer; it contains no code, text or panel design from either.
+OddArp uses open-source components, which keep their own licences; they are listed, with their licence texts, in
+`NOTICE.md` in the download. OddArp is an independent project: its ratchet repeat ranges were inspired by a hardware
+synthesizer's arpeggiator, and its Capture by a Eurorack random looping sequencer; it contains no code, text or panel
+design from either.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

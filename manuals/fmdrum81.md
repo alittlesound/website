@@ -1,4 +1,4 @@
-# FMDrum81 1.4.1
+# FMDrum81 1.4.2
 
 *User manual · alittlesound studios*
 
@@ -7,9 +7,9 @@
 FMDrum81 is a drum machine plug-in with six FM and virtual-analogue drum voices, four effect buses and a
 64-step sequencer. It is built on the open-source LXR-02 firmware by Erica Synths: the firmware's sound engine runs
 inside the plug-in, so the voices and effects behave like the hardware's, and the sequencer is built on the
-firmware's step engine, extended with song-position following and a 16-pattern grid editor. FMDrum81
-puts every control on one full-size panel, with no menu diving, and adds randomizers, per-lane play direction,
-ratchet chance and MIDI export. It follows your DAW's tempo and transport, and every voice can also be played from
+firmware's step engine, extended with per-track play direction (forward, reverse, ping-pong, random), per-step
+ratchet chance, following your DAW's song position, and a grid editor for all 16 patterns. FMDrum81 puts every
+control on one full-size panel, with no menu diving, and adds randomizers and MIDI export. It follows your DAW's tempo and transport, and every voice can also be played from
 MIDI notes.
 
 ## At a glance
@@ -24,9 +24,9 @@ MIDI notes.
   ratchet chance, micro-timing and two parameter locks. Per track: length, play direction (forward, reverse,
   ping-pong, random) and a Euclidean generator. Shuffle and a song mode.
 - **Randomizers** for sounds (per group, per voice, all voices, per FX bus) and beats (per track, all tracks), with
-  an amount and **Undo**.
+  an amount and **Undo**, and **Init** buttons to start a voice, an FX bus or the whole sound again.
 - **64 kit slots** saved with your project; imports and exports LXR-02 kit files (.SND).
-- **Export MIDI** and **Drag MIDI**: the current pattern as a MIDI clip.
+- **Export MIDI** and **Drag MIDI**: the current pattern as a MIDI clip (full version).
 - **Outputs**: one stereo output, or a main output plus a stereo output for each voice.
 - **Window sizes** 75 %, 100 %, 150 % and 200 %. Up to 16 copies in one project.
 
@@ -82,7 +82,9 @@ badge shows in place of the version number, next to the **FMDrum81** name at the
 the sound goes quiet for 2 seconds every 30 seconds, with short fades so it doesn't click. This applies to every
 output, including the voices' own outputs.
 
-You can drag patterns into your DAW in demo mode too: the demo's quiet gaps are in the sound, not in the MIDI.
+**Drag MIDI** and **Export MIDI...** are part of the full version. In demo mode, pressing either one opens the
+licence panel instead ("Drag MIDI and Export MIDI are part of the full version. Enter your licence key to use
+them.").
 
 ### Entering your key
 
@@ -125,7 +127,7 @@ its own activation.
 6. Add an effect: in **FX BUSES**, pick **FX1**, choose an effect (**drv**, **rng**, **cmp** or **del**), then
     set a voice's **Out** box to **FX1**.
 7. When you like the sound, open the **KIT** menu and choose **Store current sound in this slot**.
-8. Drag the **Drag MIDI** button onto a track in your DAW to get the pattern as a MIDI clip.
+8. Drag the **Drag MIDI** button onto a track in your DAW to get the pattern as a MIDI clip (full version).
 
 ## The panel
 
@@ -163,7 +165,7 @@ editor; the selected strip has a red outline.
 | Fader | 0 to 127 | The voice's level. Its value is shown under it. The meter next to it shows the voice's level. |
 | **M** | on / off | Mutes the voice's sequencer track (both hi-hat tracks on strip 6). A muted voice also ignores incoming MIDI notes. |
 | **S** | on / off | Solo: mutes every other track. Click again to unmute them all. |
-| Out box (**St1** by default) | **St1**, **St2**, **L1**, **R1**, **L2**, **R2**, **FX1** to **FX4**, **Dir** | Where the voice goes. **St1** is the main mix. **FX1** to **FX4** send the whole voice through that FX bus (insert). **Dir** sends it to its own output (see [Outputs](#outputs)). **St2**, **L1**, **R1**, **L2** and **R2** are the LXR-02's other hardware outputs: in FMDrum81 they play on the main output. |
+| Out box (**St1** by default) | **St1**, **St2**, **L1**, **R1**, **L2**, **R2**, **FX1** to **FX4**, **Dir** | Where the voice goes. **St1** is the main mix. **FX1** to **FX4** send the whole voice through that FX bus (insert). **Dir** sends it to its own output (see [Outputs](#outputs)). **St2**, **L1**, **R1**, **L2** and **R2** are the LXR-02's other hardware outputs: in FMDrum81 they play on the main output (see [St2, L1, R1, L2 and R2](#st2-l1-r1-l2-and-r2)). |
 | Red dice | | Randomizes this voice's sound. |
 | Blue dice | | A new beat for this voice's track (both hi-hat tracks on strip 6). |
 | **Send** knob | 0 to 127 | How much of the voice goes to an FX bus in Send mode. |
@@ -191,7 +193,8 @@ right that randomizes just that card.
 |---|---|---|
 | **Amount** | 0 to 100 %, default 50 % | How far every randomizer goes (sound and beat randomizers alike). Saved with your project. |
 | **Randomize voice** | | Randomizes the selected voice. |
-| **Undo** | | Undoes the last randomization (up to 64 steps back). It undoes randomizers only, not knob moves. |
+| **Init** | | Puts the selected voice back to its starting sound: every card, its level and its pan. Its **MIDI ch**, **Note**, Out box and send bus stay as they are. |
+| **Undo** | | Undoes the last randomization or **Init** (up to 64 steps back). It doesn't undo knob moves. |
 
 The cards are different for each kind of voice:
 
@@ -311,7 +314,8 @@ Each voice has its own LFO, and it can modulate any voice, not just its own.
 
 The panel shows one bus at a time. Click a tab to choose it: **FX1** to **FX4**, or **MST** for the master effect.
 Each tab shows its effect's name under it, with **(s)** when the bus is in Send mode. The red dice at the top right
-randomizes the shown effect's settings (not its type, output or mode).
+randomizes the shown effect's settings (not its type, output or mode). The **Init** button next to it puts the
+shown bus back to its starting settings, type, output and mode included; **Undo** brings them back.
 
 | Control | What it does |
 |---|---|
@@ -343,8 +347,8 @@ Out: it always feeds the master fader.
 | **Shuffle** | 0 to 127 | Swing: delays every second sixteenth. |
 | **Roll rate** | list | The speed of the LXR-02's roll (a held repeat of one voice). FMDrum81 has no roll button, so it doesn't change what you hear; it is kept so kits match the hardware. |
 | **Bit rate** | 0 to 127 | Lo-fi crunch on all voices at once. 127 is clean. |
-| **Morph** | 0 to 255 | Blends the current sound toward the kit chosen in **Morph kit**. 0 is the current sound. |
-| **Morph kit** | 01 to 64 | The kit slot that **Morph** blends toward, shown with its name. Saved with the kit. |
+| **Morph** | 0 to 255 | Blends the current sound toward the kit chosen in **Morph kit**. 0 is the current sound. Attack and decay times blend smoothly, so a long decay shortens gradually instead of holding and then cutting off. |
+| **Morph kit** | 0 to 63 | The kit slot that **Morph** blends toward. It counts from 0: 0 is slot 01 and 63 is slot 64 (the slot number in the kit menu minus one). Saved with the kit. |
 | **Import kit file...** | | Loads an LXR-02 kit file (.SND) into the current kit slot and plays it. |
 | **Export kit file...** | | Stores the current sound in the current slot, then saves it as a .SND kit file. |
 
@@ -353,18 +357,27 @@ Out: it always feeds the master fader.
 ## Kits
 
 A kit is a whole sound: every voice-editor setting of all six voices, their levels, pans and outputs, and FX1. The
-**KIT** menu in the top bar lists the 64 kit slots, then:
+**KIT** menu in the top bar lists the actions first, then 16 slots, then the four banks of slots:
 
 | Menu item | What it does |
 |---|---|
-| A slot (**01** to **64**) | Loads that kit. |
 | **Store current sound in this slot** | Saves the current sound in the slot shown in the **KIT** box. |
 | **Rename this slot...** | Names the slot (up to 8 characters). |
+| **Init sound (all six voices and FX1)** | Puts all six voices and FX1 back to the init kit's sound. **Undo** brings your sound back. Each voice's **MIDI ch**, **Note**, Out box and send bus stay as they are. |
 | **Import LXR-02 kit file (.SND)...** | Loads a kit file into the current slot and plays it. |
 | **Export kit file (.SND)...** | Stores the current sound in the current slot, then saves it as a kit file. |
+| A slot (**01** to **64**, 16 at a time) | Loads that kit. The menu opens on the bank that holds the current slot. |
+| **Slots 01-16**, **Slots 17-32**, **Slots 33-48**, **Slots 49-64** | Opens the menu again on that bank of 16 slots. The bank shown is ticked. |
 
 Every slot starts with the init kit (**Initkit**). The kit slots are saved with your project, so each project has
 its own 64. To use a kit in another project, export it as a .SND file and import it there.
+
+On a Mac, the import and export dialogs open in **Music → FMDrum81 Kits**, a folder FMDrum81 makes for your kit
+files. If a kit file can't be read or saved, FMDrum81 shows a message with the file's path and the reason.
+
+On a Mac, if a file won't save to your Desktop, Documents or Downloads folder, save it somewhere else, such as
+your Music folder or an external drive. macOS's privacy settings can stop a plug-in from writing to those three
+folders. To allow it, go to **System Settings → Privacy & Security → Files and Folders** and allow your DAW.
 
 Loading a kit, with the menu or the **<** **>** buttons, replaces the current sound, and **Undo** doesn't bring it
 back: store your sound first. Changing pattern doesn't change the kit.
@@ -480,7 +493,8 @@ start your DAW to play it again.
 ## Randomizers
 
 Red dice change sounds; blue dice change beats. All of them use the **Amount** slider in the voice editor, and
-**Undo** takes back each one, up to 64 steps.
+**Undo** takes back each one, up to 64 steps. To start a sound again from scratch, use **Init** (see
+[The voice editor](#the-voice-editor)).
 
 | Button | What it changes |
 |---|---|
@@ -492,8 +506,11 @@ Red dice change sounds; blue dice change beats. All of them use the **Amount** s
 | **All beats** | A new beat on every track of the current pattern. The closed and open hat never land on the same step. |
 
 **How sound randomizing works.** Each knob moves from where it is toward a random value: at 50 % it goes halfway,
-at 100 % all the way. Lists and switches jump to a random choice, with **Amount** as the chance that they do. The
-randomizers never touch the voices' levels, **Out** boxes, send buses, **MIDI ch**, **Note**, the LFOs' **Voice**,
+at 100 % all the way. The random values stay within a range that keeps a drum sound a drum: short attacks, decays
+that aren't too long, moderate FM, resonance, LFO depth and drive, little bit crush, and tuning that moves only a
+little from where it is. Lists and switches jump to a random choice, with **Amount** as the chance that they do;
+some (the filter type, FM mode, pitch destination) change only now and then. An LFO's **Target** changes only with
+the LFO card's own dice, not with **Randomize voice** or **All sounds**. The randomizers never touch the voices' levels, **Out** boxes, send buses, **MIDI ch**, **Note**, the LFOs' **Voice**,
 the FX type, output and mode, or the master fader.
 
 **How beat randomizing works.** A new beat replaces the track's steps up to its length. Each track has its own
@@ -516,7 +533,9 @@ on the new steps.
 - The clip carries your DAW's current tempo.
 
 **Drag MIDI**: press on the button and drag onto a track or the arrangement in your DAW. **Export MIDI...** asks
-where to save the file.
+where to save the file. Both need a licence key: in demo mode they open the licence panel. If the file can't be
+saved, FMDrum81 shows a message with its path and the reason. On a Mac, if it won't save to your Desktop,
+Documents or Downloads folder, see [Kits](#kits): the same applies here.
 
 Play the clip back into FMDrum81 with **RUN WITH DAW** set to **Off** (or the sequencer's pattern cleared) so the
 pattern doesn't play twice.
@@ -531,6 +550,27 @@ voice: **Main**, **Drum 1**, **Drum 2**, **Drum 3**, **Snare-Clap**, **Cymbal** 
 - If that output isn't connected in your DAW (or you loaded the stereo version), a **Dir** voice plays on the main
   output.
 - Everything else (**St1**, **St2**, **L1**, **R1**, **L2**, **R2** and the FX buses) plays on the main output.
+
+### St2, L1, R1, L2 and R2
+
+These Out choices are the LXR-02 hardware's output jacks: **St1** is its main stereo output, **St2** its second
+stereo output, and **L1**, **R1**, **L2** and **R2** the left or right side of output 1 or 2 used as a mono output
+(for example, the kick alone into its own mixer channel).
+
+FMDrum81 has no such jacks and no second stereo output, so a voice set to **St2** or **L1** to **R2** plays on the
+main output, the same as **St1** (the Out box's tooltip says so too). The Out choices that change something in
+FMDrum81 are:
+
+- **St1**: the main mix.
+- **FX1** to **FX4**: the whole voice goes through that FX bus (insert).
+- **Dir**: the voice's own output (see above).
+
+The hardware choices are kept so LXR-02 kit files (.SND) go both ways unchanged. A hardware kit with a voice on
+**L1** imports with that voice still on **L1**, and exports with it still on **L1**, so on the LXR-02 it plays from
+the L1 jack again.
+
+**FX2**, **FX3**, **FX4** and **Dir** exist only in FMDrum81: the LXR-02's Out menu doesn't have them. Before you
+export a kit for the hardware, set those voices to **St1** or **FX1**.
 
 ## Using FMDrum81 in your DAW
 
@@ -561,7 +601,7 @@ use your DAW's way of routing a plug-in's extra outputs to their own tracks or c
 ### Automation
 
 Every sound control (all voice-editor controls, the voice levels, pans, outputs and sends, all FX bus controls, the
-master fader, **Shuffle**, **Bit rate** and **Morph**) and **RUN WITH DAW** are plug-in parameters, so you can
+master fader, **Shuffle**, **Roll rate**, **Bit rate**, **Morph** and **Morph kit**) and **RUN WITH DAW** are plug-in parameters, so you can
 automate them. The sequencer's settings (steps, track and step settings) and the kit and pattern choice aren't.
 
 ## MIDI
@@ -628,6 +668,15 @@ Check that the pattern has steps, that **RUN WITH DAW** is **On**, that the trac
 bar next to the track name), and that the faders and the master fader are up. A voice set to **Dir** plays on its
 own output: check that output in your DAW. In the demo, the sound pauses for 2 seconds every 30 seconds.
 
+**Drag MIDI or Export MIDI opens the licence panel.**
+Drag MIDI and Export MIDI are part of the full version. Enter your licence key (see
+[Licence key and demo mode](#licence-key-and-demo-mode)).
+
+**A kit or MIDI file won't save (Mac).**
+macOS's privacy settings can stop a plug-in from writing to your Desktop, Documents and Downloads folders. Save it
+somewhere else, such as your Music folder or an external drive, or go to **System Settings → Privacy & Security →
+Files and Folders** and allow your DAW.
+
 **The sequencer doesn't run on its own.**
 It isn't meant to: it follows your DAW's transport. Press play in the DAW.
 
@@ -650,6 +699,14 @@ Up to 16 copies of FMDrum81 can run in one project. Remove a copy and open this 
 **The window is too big or too small.**
 Use the **75%**, **100%**, **150%** and **200%** buttons at the top right.
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/fmdrum81/manual/>, with a PDF to
+download.
+
+For help with FMDrum81, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 FMDrum81 is **free software**, licensed under the **GNU General Public License, version 3** (GPL-3.0-only). The full
@@ -657,30 +714,19 @@ licence text is in `LICENSE` in the download. You may copy, share and change FMD
 licence. Buying FMDrum81 gets you a licence key that removes the demo limits described in
 [Licence key and demo mode](#licence-key-and-demo-mode); it doesn't take away any of the freedoms the GPL gives you.
 
-Who wrote which part:
-
-- **The sound engine and sequencer**: the LXR-02 firmware, Copyright © 2012–2026 Erica Synths (originally by
-  Julian Schmidt / Sonic Potions), under GPL-3.0-only with the additional permission and terms that come with it
-  (under section 7 of the GPL). FMDrum81 uses it with changes so that it runs inside a plug-in; each changed
-  firmware file is marked "MODIFIED for FMDrum81" with the date.
-- **FMDrum81 itself** (the desktop port, the plug-in, the user interface, lane direction, ratchet chance, the
-  randomizers and MIDI export): Copyright © 2026 alittlesound, under GPL-3.0-only.
+FMDrum81's sound engine is a modified version of the LXR-02 drum machine firmware, and its sequencer is built on
+that firmware's step engine, extended for the plug-in; the firmware is also under the GPL. Who wrote which part, and the other open-source components FMDrum81 includes with their licences,
+are listed in `NOTICE.md` in the download.
 
 **No warranty.** FMDrum81 comes with no warranty, to the extent permitted by law, as the GPL sets out in sections 15
 and 16 of `LICENSE`.
 
-**Source code.** The source code of the LXR-02 firmware that FMDrum81 is built on is published by Erica Synths at
-<https://github.com/erica-synths/lxr-desktop-app> (commit `5de79e03baeaab386f084df0f6497f79756ac4f0`). FMDrum81's
-own source code is available at <https://github.com/alittlesound/fmdrum81-terrain-source>.
+**Source code.** FMDrum81's complete source code is available at
+<https://github.com/alittlesound/fmdrum81-terrain-source>.
 
-**Not official, not affiliated.** FMDrum81 is a modified version of the LXR-02 firmware. It is **not** official
-Erica Synths software and is not made, approved or supported by Erica Synths. "Erica Synths", "LXR" and "LXR-02"
-are trademarks of Erica Synths; FMDrum81 uses them only to say truthfully where its engine comes from and that it
-reads LXR-02 kit files. The LXR-02 hardware and its panel design belong to Erica Synths and are not part of this
-project; FMDrum81's panel is its own design.
-
-FMDrum81 also includes open-source components that keep their own licences: the iPlug2 framework (zlib-style
-licence), the Steinberg VST 3 SDK (MIT), CLAP (MIT), the NanoVG drawing library (zlib) and the Roboto font (Apache
-2.0). They are listed in `NOTICE.md` in the download, with their licence texts.
+**Not official, not affiliated.** FMDrum81 is **not** official Erica Synths software and is not made, approved or
+supported by Erica Synths. "Erica Synths", "LXR" and "LXR-02" are trademarks of Erica Synths; FMDrum81 uses them only
+to say truthfully where its engine comes from and that it reads LXR-02 kit files. FMDrum81's panel is its own
+design.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.

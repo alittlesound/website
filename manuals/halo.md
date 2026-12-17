@@ -1,4 +1,4 @@
-# Halo 1.2.1
+# Halo 1.2.2
 
 *User manual · alittlesound studios*
 
@@ -128,7 +128,7 @@ right) and the LFO drawer underneath.
 - **Double-click** a knob to put it back to its default.
 - Hold **Shift** while dragging for finer steps. The mouse wheel turns a knob too.
 - **Right-click** a knob for MIDI learn (see [MIDI learn](#midi-learn)).
-- The value is shown in teal next to or under each knob.
+- The value is shown in teal next to or under each knob (the small **ATTEN** knobs show no value).
 
 ### Top bar
 
@@ -481,14 +481,21 @@ plug-ins on MIDI channel 1 only: try sending on channel 1.
 **The window is too big or too small.**
 Choose another size with the **WINDOW** buttons at the top. The size is saved with your project.
 
+## Help and support
+
+This manual is also on the website, at <https://alittlesoundstudios.com/plugins/halo/manual/>, with a PDF to
+download.
+
+For help with Halo, your licence key or your download, email <info@alittlesoundstudios.com>. News, updates and
+the other alittlesound plug-ins are at <https://alittlesoundstudios.com>.
+
 ## Copyright and licences
 
 Halo is Copyright © 2026 alittlesound studios LLC. All rights reserved. It is licensed, not sold: using it means
 you accept the end user licence agreement that comes with it (`LICENSE` in the download).
 
-Halo uses open-source components (the iPlug2 framework, the VST 3 and CLAP SDKs, the NanoVG drawing library and
-the Titillium Web fonts), which keep their own licences; they are listed in `NOTICE.md` in the download.
-Halo is an independent project, inspired by an open-source Eurorack resonator module: it is not made, approved or
-supported by the module's makers, and its panel is its own design.
+Halo uses open-source components, which keep their own licences; they are listed, with their licence texts, in
+`NOTICE.md` in the download. Halo is an independent project, inspired by an open-source Eurorack resonator module: it
+is not made, approved or supported by the module's makers, and its panel is its own design.
 
 VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc.
