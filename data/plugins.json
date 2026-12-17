@@ -81,7 +81,7 @@
         {
           "file": "crunchbaby-demo.mp4",
           "poster": "crunchbaby-demo.jpg",
-          "caption": "A pattern on CrunchBaby, tweaked live in Ableton Live (52 s, sound on)."
+          "caption": "CrunchBaby’s sequencer, LFOs and randomize (69 s, sound on)."
         }
       ],
       "demo": "audio",
@@ -189,7 +189,7 @@
         {
           "file": "terrain-demo.mp4",
           "poster": "terrain-demo.jpg",
-          "caption": "Terrain playing FMDrum81 in Ableton Live: map, fills, chaos and Euclidean mode (51 s, sound on)."
+          "caption": "Dragging across Terrain’s map, playing FMDrum81 (70 s, sound on)."
         }
       ]
     },
@@ -276,7 +276,7 @@
         {
           "file": "meloddity-demo.mp4",
           "poster": "meloddity-demo.jpg",
-          "caption": "Meloddity playing Halo in Ableton Live: faders, rhythm, harmony and dice (60 s, sound on)."
+          "caption": "Meloddity writing in-scale melodies, played on Alloy (50 s, sound on)."
         }
       ]
     },
@@ -605,7 +605,7 @@
         {
           "file": "fmdrum81-demo.mp4",
           "poster": "fmdrum81-demo.jpg",
-          "caption": "A pattern on FMDrum81, tweaked live in Ableton Live (52 s, sound on)."
+          "caption": "Writing a beat in FMDrum81, then rolling new beats and kits (65 s, sound on)."
         }
       ],
       "demo": "audio",
@@ -705,7 +705,7 @@
         {
           "file": "halo-demo.mp4",
           "poster": "halo-demo.jpg",
-          "caption": "Halo played by Meloddity in Ableton Live: damping, six models and four voices (58 s, sound on)."
+          "caption": "Halo with two voices, played by OddArp (62 s, sound on)."
         }
       ]
     },
@@ -795,7 +795,7 @@
         {
           "file": "alloy-demo.mp4",
           "poster": "alloy-demo.jpg",
-          "caption": "Alloy played by Oddstep One in Ableton Live: bow, blow, resonators and space (60 s, sound on)."
+          "caption": "Alloy’s bow, blow and resonators, plus the LFO drawer and randomize (67 s, sound on)."
         }
       ]
     },
@@ -885,7 +885,7 @@
         {
           "file": "knots-demo.mp4",
           "poster": "knots-demo.jpg",
-          "caption": "Knots played by Oddstep One in Ableton Live: browsing models, shaping and crushing (55 s, sound on)."
+          "caption": "Choosing a Knots model, sweeping Timbre and Color, then the LFO drawer (72 s, sound on)."
         }
       ]
     },
@@ -975,7 +975,7 @@
         {
           "file": "mist-demo.mp4",
           "poster": "mist-demo.jpg",
-          "caption": "Mist on a Halo melody in Ableton Live: four modes, freeze and trig (56 s, sound on)."
+          "caption": "Mist on Halo, played by Meloddity (67 s, sound on)."
         }
       ]
     },
@@ -1065,7 +1065,7 @@
         {
           "file": "droplets-demo.mp4",
           "poster": "droplets-demo.jpg",
-          "caption": "Droplets on a Halo melody in Ableton Live: grains, freeze and buffer qualities (58 s, sound on)."
+          "caption": "Droplets granulating Alloy, played by OddArp (72 s, sound on)."
         }
       ]
     },
@@ -1157,7 +1157,7 @@
         {
           "file": "ebb-demo.mp4",
           "poster": "ebb-demo.jpg",
-          "caption": "Ebb sending notes to Knots in Ableton Live: outputs, ramp modes, shape and slope (52 s, sound on)."
+          "caption": "Ebb sending notes and CC to Knots (74 s, sound on)."
         }
       ]
     },
@@ -1249,7 +1249,7 @@
         {
           "file": "orbs-demo.mp4",
           "poster": "orbs-demo.jpg",
-          "caption": "Orbs playing Halo in Ableton Live: timing, spread, quantizer and déjà vu (54 s, sound on)."
+          "caption": "Orbs playing Alloy, with the quantizer switching scales (73 s, sound on)."
         }
       ]
     }
